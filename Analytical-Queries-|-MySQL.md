@@ -14,7 +14,7 @@ Matches table will be considered to list out the matches conducted in each tourn
 The output will be arrived by using the Grouping and count function
   */
   
-> SELECT
+> SELECT  
 > Season_Year,  
 > count(*) as total_matches,  
 > min(match_date) as start_date,  
