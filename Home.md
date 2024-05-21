@@ -12,7 +12,14 @@ The IPL, or Indian Premier League, is a professional Twenty20 cricket league in 
 
 The analysis was conducted on matches held between 2008 and 2017, with data sourced from Dataworld.com. The following pages provide a summary of the analysis performed using the MySQL platform.
 
-Basically there are 5 datasets
-1. Teams
+Basically are total 5 datasets available
+1. Team (Details of the teams played in the tournament)
+2. Players (Details of the players under each team and their demographics)
+3. Match (Key Summary of each match and the respective results)
+4. Player_Match (List of players who played in each match and their summaries)
+5. Ball_by_Ball (Row level Data of each ball)
+
+
+## ER Diagram of the Datasets
 
 
