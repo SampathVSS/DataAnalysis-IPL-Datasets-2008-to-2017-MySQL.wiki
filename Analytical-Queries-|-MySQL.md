@@ -9,11 +9,6 @@
 _Matches table will be considered to list out the matches conducted in each tournament._
 _The output will be arrived by using the Grouping and count function_
   
-/*
-Matches table will be considered to list out the matches conducted in each tournament. 
-The output will be arrived by using the Grouping and count function
-  */
-  
 > SELECT  
 > Season_Year,  
 > count(*) as total_matches,  
