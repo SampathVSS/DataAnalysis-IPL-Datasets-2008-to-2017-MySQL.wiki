@@ -18,10 +18,10 @@ DATEDIFF(max(match_date),min(match_date)) as period_of_tournament
 FROM matches
 GROUP BY season_year`
 
-**Output: **
+**Output:**
 
 
-![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/8c5ec144-efde-4ce6-a3c0-823de4854bbd)
+![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
 
 
 
