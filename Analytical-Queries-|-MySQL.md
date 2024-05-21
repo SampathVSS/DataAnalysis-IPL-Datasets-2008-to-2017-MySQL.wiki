@@ -1,10 +1,10 @@
-=head2 Tournament Wise Analysis
+**## Tournament Wise Analysis**
 
-=head3 1.Listing out the number of matches conducted in each year and the time period of each tournament
+_1. Listing out the number of matches conducted in each year and the time period of each tournament_
 
 ***
 
-Query : 
+**Query : **
 
 _Matches table will be considered to list out the matches conducted in each tournament._
 _The output will be arrived by using the Grouping and count function_
@@ -19,6 +19,8 @@ FROM matches
 GROUP BY season_year`
 
 Output: 
+
+
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/8c5ec144-efde-4ce6-a3c0-823de4854bbd)
 
 
