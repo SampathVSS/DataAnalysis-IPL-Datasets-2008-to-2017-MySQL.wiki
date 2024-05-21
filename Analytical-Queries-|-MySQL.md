@@ -24,5 +24,8 @@ GROUP BY season_year`
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
 
 
+_## And total tournament time taken by showing the count of matches_
+
+
 
 
