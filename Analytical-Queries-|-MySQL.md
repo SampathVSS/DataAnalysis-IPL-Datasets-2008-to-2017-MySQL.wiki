@@ -4,7 +4,7 @@
 
 ***
 
-**Query : **
+**Query :**
 
 _Matches table will be considered to list out the matches conducted in each tournament._
 _The output will be arrived by using the Grouping and count function_
@@ -18,7 +18,7 @@ ROUND(DATEDIFF(max(match_date),min(match_date))/30,2) as period_of_tournament
 FROM matches
 GROUP BY season_year`
 
-Output: 
+**Output: **
 
 
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/8c5ec144-efde-4ce6-a3c0-823de4854bbd)
