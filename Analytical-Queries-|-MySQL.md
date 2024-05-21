@@ -9,7 +9,7 @@
 _Matches table will be considered to list out the matches conducted in each tournament._
 _The output will be arrived by using the Grouping and count function_
   
-`![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/b1c21ca2-ec22-4b21-9654-ca620af7172c)`
+![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/b1c21ca2-ec22-4b21-9654-ca620af7172c)
 
 **Output:**
 
