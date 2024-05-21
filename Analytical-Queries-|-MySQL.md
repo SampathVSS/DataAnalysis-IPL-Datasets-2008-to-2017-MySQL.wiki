@@ -15,13 +15,13 @@ The output will be arrived by using the Grouping and count function
   */
   
 `SELECT
-Season_Year,
-count(*) as total_matches,
-min(match_date) as start_date,
-max(match_date) as end_date,
-DATEDIFF(max(match_date),min(match_date)) as period_of_tournament
-FROM matches
-GROUP BY season_year`
+> Season_Year,  
+> count(*) as total_matches,  
+> min(match_date) as start_date,  
+> max(match_date) as end_date,  
+> DATEDIFF(max(match_date),min(match_date)) as period_of_tournament
+  > FROM matches
+  > GROUP BY season_year`
 
 **Output:**
 
