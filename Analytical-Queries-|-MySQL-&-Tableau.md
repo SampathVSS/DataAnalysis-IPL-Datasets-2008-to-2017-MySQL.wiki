@@ -78,6 +78,8 @@ _With referring to the above CTE table another grouping will be done to summariz
 > ORDER BY total_matches DESC  
 
 
+## Listing out the team names and number of matches played in each tournament and marking the  first and last match of the teams in each tournament along with the period of the tournament
+
 
 
 
