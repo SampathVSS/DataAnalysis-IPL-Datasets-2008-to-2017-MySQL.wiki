@@ -3,6 +3,7 @@
 ## 1. Listing out the number of matches conducted in each year and the time period of each tournament
 
 ***
+![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
 
 
 **Query :**
@@ -19,10 +20,8 @@ _The output will be arrived by using the Grouping and count function_
 > FROM matches  
 > GROUP BY season_year  
 
-**Output:**
 
 
-![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
 
 
 
