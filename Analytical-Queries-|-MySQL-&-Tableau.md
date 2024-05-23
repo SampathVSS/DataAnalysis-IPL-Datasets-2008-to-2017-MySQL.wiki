@@ -82,6 +82,42 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 
 
+Query :
+
+_Since the team names is present in both team1 and team2 CTE is used to create two seperate tables for both teams_
+
+> WITH team_1 AS (  
+> SELECT  
+> Team1,  
+> Season_year,  
+> MIN(match_date) as start_date,  
+> MAX(match_date) as end_date,  
+> datediff(MAX(match_date),MIN(match_date)) as period_of_tournament  
+> FROM matches  
+> GROUP BY team1,Season_Year),  
+> team_2 AS (  
+> SELECT  
+> Team2,  
+> Season_year,  
+> MIN(match_date) as start_date,  
+> MAX(match_date) as end_date,  
+> datediff(MAX(match_date),MIN(match_date)) as period_of_tournament  
+> FROM matches  
+> GROUP BY team2,Season_Year)  
+
+_Union of the above two tables is done to derive the unique values_
+
+> SELECT * FROM team_1  
+> UNION  
+> SELECT * FROM team_2  
+> ORDER BY Season_year ASC, period_of_tournament DESC  
+
+
+
+
+
+
+
 
 
 
