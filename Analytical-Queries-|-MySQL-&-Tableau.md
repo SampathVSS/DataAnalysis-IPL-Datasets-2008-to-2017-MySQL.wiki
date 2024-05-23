@@ -30,10 +30,12 @@ _Matches table will be considered to list out the matches conducted in each tour
 
 ## 2. Listing out the team names and number of matches played in each tournament and marking their first and last match in the  tournament along with the period of the tournament
 
+![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/a270dece-5d41-4da2-8f91-a816cf17c7e3)
+
+* Chinaswamy from Bangalore, Eden from Kolkata, Feroz Shah from Delhi, Wankhede from Mumbai, Chepauk from Chennai contributes to the majority by taking the top 5 places
 
 
 Query
-
 
 _Matches table will be considered to list out the stadium names where the tournament is conducted. CTE table is created to convert a PIVOT table between season year and stadium name column._
   
