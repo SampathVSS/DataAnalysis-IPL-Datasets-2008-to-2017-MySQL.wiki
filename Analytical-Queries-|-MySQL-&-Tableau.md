@@ -28,7 +28,7 @@ _Matches table will be considered to list out the matches conducted in each tour
 > GROUP BY season_year  
 
 
-## 2. Listing out the team names and number of matches played in each tournament and marking their first and last match in the  tournament along with the period of the tournament
+## 2. Listing out the stadium names and number of matches conducted each year
 
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/a270dece-5d41-4da2-8f91-a816cf17c7e3)
 
