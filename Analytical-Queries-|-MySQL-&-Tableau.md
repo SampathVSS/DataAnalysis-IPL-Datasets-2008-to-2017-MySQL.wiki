@@ -35,7 +35,7 @@ _Matches table will be considered to list out the matches conducted in each tour
 * Chinaswamy from Bangalore, Eden from Kolkata, Feroz Shah from Delhi, Wankhede from Mumbai, Chepauk from Chennai contributes to the majority by taking the top 5 places
 
 
-Query
+**Query :**
 
 _Matches table will be considered to list out the stadium names where the tournament is conducted. CTE table is created to convert a PIVOT table between season year and stadium name column._
   
@@ -82,7 +82,7 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 
 
-Query :
+**Query :**
 
 _Since the team names is present in both team1 and team2 CTE is used to create two seperate tables for both teams_
 
