@@ -29,7 +29,7 @@ _The output will be arrived by using the Grouping and count function_
 > GROUP BY season_year  
 
 
-## Listing out the team names and number of matches played in each tournament and marking their first and last match in the  tournament along with the period of the tournament
+## 2. Listing out the team names and number of matches played in each tournament and marking their first and last match in the  tournament along with the period of the tournament
 
 
 
