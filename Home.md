@@ -1,5 +1,3 @@
-Welcome !!!
-
 ![IPL-Logo](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95f49f45-a823-4d9a-aa41-525340b7b239)
 
 ***
