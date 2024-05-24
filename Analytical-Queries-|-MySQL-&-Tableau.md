@@ -1,7 +1,6 @@
 # Tournament Wise Analysis
 
-## 1. Listing out the number of matches conducted in each year and the time period of each tournament
-
+## 1. Listing out the number of matches conducted in each year
 ***
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95db3757-df5e-41b5-92da-1a4195745680)
 
@@ -78,7 +77,7 @@ _With referring to the above CTE table another grouping will be done to summariz
 > ORDER BY total_matches DESC  
 
 
-## Listing out the team names and number of matches played in each tournament and marking the  first and last match of the teams in each tournament along with the period of the tournament
+## 3. Listing out the team names and number of matches played in each tournament
 
 
 
