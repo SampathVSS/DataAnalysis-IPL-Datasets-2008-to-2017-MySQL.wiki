@@ -91,37 +91,12 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 
 **Query :**
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c8794fe9-b215-429e-965b-df2f520079f1)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/75a561e8-e3f7-4439-8b65-bf72e38745d7)
 
 _Match table will be considered for creating CTE tables for both team 1 and team 2_
-
 > WITH team_1 AS (  
 > SELECT  
 > Team1 as team_name,  
-> Season_year,  
-> count(match_id) as number_of_matches  
-> FROM matches  
-> GROUP BY team_name,Season_Year),  
-> team_2 AS (  
-> SELECT  
-> Team2 as team_name,  
-> Season_year,  
-> count(match_id) as number_of_matches  
-> FROM matches  
-> GROUP BY team_name,Season_Year),  
-
-_both cte tables will be combined to group the results. UNION ALL used intentionally to keep the duplicates_
-
-combined_team AS (  
-SELECT * FROM team_1  
-UNION ALL  
-SELECT * FROM team_2)  
-
-_from the combined_table year wise columns will be created to make the summary team wise and year wise_
-
-> SELECT  
-> team_name,  
 > SUM(CASE WHEN Season_year = 2008 THEN 1 ELSE 0 END) as `2008`,  
 > SUM(CASE WHEN Season_year = 2009 THEN 1 ELSE 0 END) as `2009`,  
 > SUM(CASE WHEN Season_year = 2010 THEN 1 ELSE 0 END) as `2010`,  
@@ -132,10 +107,54 @@ _from the combined_table year wise columns will be created to make the summary t
 > SUM(CASE WHEN Season_year = 2015 THEN 1 ELSE 0 END) as `2015`,  
 > SUM(CASE WHEN Season_year = 2016 THEN 1 ELSE 0 END) as `2016`,  
 > SUM(CASE WHEN Season_year = 2017 THEN 1 ELSE 0 END) as `2017`,  
+> count(match_id) as number_of_matches  
+> FROM matches  
+> GROUP BY team_name),  
+> team_2 AS (  
+> SELECT  
+> Team2 as team_name,  
+> SUM(CASE WHEN Season_year = 2008 THEN 1 ELSE 0 END) as `2008`,  
+> SUM(CASE WHEN Season_year = 2009 THEN 1 ELSE 0 END) as `2009`,  
+> SUM(CASE WHEN Season_year = 2010 THEN 1 ELSE 0 END) as `2010`,  
+> SUM(CASE WHEN Season_year = 2011 THEN 1 ELSE 0 END) as `2011`,  
+> SUM(CASE WHEN Season_year = 2012 THEN 1 ELSE 0 END) as `2012`,  
+> SUM(CASE WHEN Season_year = 2013 THEN 1 ELSE 0 END) as `2013`,  
+> SUM(CASE WHEN Season_year = 2014 THEN 1 ELSE 0 END) as `2014`,  
+> SUM(CASE WHEN Season_year = 2015 THEN 1 ELSE 0 END) as `2015`,  
+> SUM(CASE WHEN Season_year = 2016 THEN 1 ELSE 0 END) as `2016`,  
+> SUM(CASE WHEN Season_year = 2017 THEN 1 ELSE 0 END) as `2017`,  
+> count(match_id) as number_of_matches  
+> FROM matches  
+> GROUP BY team_name,Season_Year),  
+
+_both cte tables will be combined to group the results. UNION ALL used intentionally to keep the duplicates_
+
+> combined_team AS (  
+> SELECT * FROM team_1  
+> UNION ALL  
+> SELECT * FROM team_2)  
+
+_from the combined_table year wise columns will be created to make the summary team wise and year wise*/_
+
+> SELECT  
+> team_name,  
+> SUM(`2008`) as `2008`,  
+> SUM(`2009`) as `2009`,  
+> SUM(`2010`) as `2010`,  
+> SUM(`2011`) as `2011`,  
+> SUM(`2012`) as `2012`,  
+> SUM(`2013`) as `2013`,  
+> SUM(`2014`) as `2014`,  
+> SUM(`2015`) as `2015`,  
+> SUM(`2016`) as `2016`,  
+> SUM(`2017`) as `2017`,  
 > sum(number_of_matches) as total_matches  
 > FROM combined_team  
 > GROUP By team_name  
 > ORDER BY total_matches DESC  
+
+
+
 
 
 
