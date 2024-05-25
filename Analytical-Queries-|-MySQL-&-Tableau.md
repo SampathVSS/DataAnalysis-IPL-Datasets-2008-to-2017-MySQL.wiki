@@ -4,13 +4,14 @@
 ***
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95db3757-df5e-41b5-92da-1a4195745680)
 
-![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
-
 * On average in each tournament 63 matches were played
 * 2011 - 2013 is the most lengthy tournament period compared to the average.
 
 
 **Query :**
+
+
+![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
 
 _Matches table will be considered to list out the matches conducted in each tournament.The output will be arrived by using the Grouping and count function_
   
@@ -30,12 +31,13 @@ _Matches table will be considered to list out the matches conducted in each tour
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5310791f-41c0-4b9a-9015-34b649332691)
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
 * Chinaswamy from Bangalore, Eden from Kolkata, Feroz Shah from Delhi, Wankhede from Mumbai, Chepauk from Chennai contributes to the majority by taking the top 5 places
 
 
 **Query :**
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
 _Matches table will be considered to list out the stadium names where the tournament is conducted. CTE table is created to convert a PIVOT table between season year and stadium name column._
   
@@ -82,9 +84,11 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 ## 3. Listing out the team names and number of matches played in each tournament
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c8794fe9-b215-429e-965b-df2f520079f1)
+
 
 **Query :**
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c8794fe9-b215-429e-965b-df2f520079f1)
 
 _Since the team names is present in both team1 and team2 CTE is used to create two seperate tables for both teams_
 
