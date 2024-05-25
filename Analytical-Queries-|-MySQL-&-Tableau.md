@@ -217,5 +217,5 @@ _from the combined_table year wise columns will be created to make the summary t
 > sum(md.run_out) as total_run_out  
 > FROM match_details md  
 > JOIN matches m  
-> ON md.match_id = m.match_id  
-> GROUP BY m.Season_year  
+`> ON md.match_id = m.match_id  
+> GROUP BY m.Season_year ` 
