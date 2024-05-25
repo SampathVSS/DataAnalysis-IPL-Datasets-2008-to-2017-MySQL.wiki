@@ -156,9 +156,11 @@ _from the combined_table year wise columns will be created to make the summary t
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/705f704f-632f-41e8-88a2-1fce1bf1eede)
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9a6158f4-bc86-47b5-a4a4-99aca6a64ad0)
+
 * Metrics such as total runs, total balls faced, avg strike rate in the season, sixers, fours, 50's and 100's were considered.
 * 2011 - 2013 is the most explosive season with more boundaries. But the overall strike rate increase after 2014
-* 2016 season witnessed most sixes and 2013 with most four's
+* 2016 season witnessed most sixes, Centuries and Half Centuries. 
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/fc86408d-73d5-42b2-a9f8-35140870dcb2)
 
