@@ -87,32 +87,35 @@ _Since the team names is present in both team1 and team2 CTE is used to create t
 
 > WITH team_1 AS (  
 > SELECT  
-> Team1,  
+> Team1 as team_name,  
 > Season_year,  
-> MIN(match_date) as start_date,  
-> MAX(match_date) as end_date,  
-> datediff(MAX(match_date),MIN(match_date)) as period_of_tournament  
+> count(match_id) as number_of_matches  
 > FROM matches  
 > GROUP BY team1,Season_Year),  
 > team_2 AS (  
 > SELECT  
-> Team2,  
+> Team2 as team_name,   
 > Season_year,  
-> MIN(match_date) as start_date,  
-> MAX(match_date) as end_date,  
-> datediff(MAX(match_date),MIN(match_date)) as period_of_tournament  
+> count(match_id) as number_of_matches  
 > FROM matches  
-> GROUP BY team2,Season_Year)  
+> GROUP BY team2,Season_Year),  
 
-_Union of the above two tables is done to derive the unique values_
+_Combined_team is created to merge the above two tables into single tables_
 
+> combined_team AS (  
 > SELECT * FROM team_1  
 > UNION  
-> SELECT * FROM team_2  
-> ORDER BY Season_year ASC, period_of_tournament DESC  
+> SELECT * FROM team_2)  
 
+_Combined_team will be grouped to summarize the table by team names and number of matches played_
 
-
+> SELECT  
+> team_name,  
+> Season_year,  
+> sum(number_of_matches) as total_matches  
+> FROM combined_team  
+> GROUP BY team_name, Season_year  
+> ORDER BY total_matches DESC  
 
 
 
