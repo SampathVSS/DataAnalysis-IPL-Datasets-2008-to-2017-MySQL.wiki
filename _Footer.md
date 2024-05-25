@@ -1,0 +1,1 @@
+_Access to the "Annexures | MySQL section" in the home page bar for detailed queries_
