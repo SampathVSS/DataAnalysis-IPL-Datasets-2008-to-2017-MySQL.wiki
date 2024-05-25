@@ -75,6 +75,8 @@ _With referring to the above CTE table another grouping will be done to summariz
 > FROM cte  
 > GROUP BY venue_name  
 > ORDER BY total_matches DESC  
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
+
 
 
 ## 3. Listing out the team names and number of matches played in each tournament
