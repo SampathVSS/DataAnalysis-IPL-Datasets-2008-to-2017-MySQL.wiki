@@ -86,6 +86,8 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/0fa9a1c6-1aa0-4929-b7f6-336d3b41111e)
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/f261f973-d6b3-4b99-aba1-cff7a4e440c9)
+
 
 
 **Query :**
