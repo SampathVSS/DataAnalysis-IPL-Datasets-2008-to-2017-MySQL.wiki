@@ -84,16 +84,13 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 ## 3. Listing out the team names and number of matches played in each tournament
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/0fa9a1c6-1aa0-4929-b7f6-336d3b41111e)
-
-
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/75a561e8-e3f7-4439-8b65-bf72e38745d7)
 
 
 **Query :**
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/75a561e8-e3f7-4439-8b65-bf72e38745d7)
-
 _Match table will be considered for creating CTE tables for both team 1 and team 2_
+
 > WITH team_1 AS (  
 > SELECT  
 > Team1 as team_name,  
