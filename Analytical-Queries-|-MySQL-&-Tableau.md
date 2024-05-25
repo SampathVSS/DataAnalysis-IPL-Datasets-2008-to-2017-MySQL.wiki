@@ -27,6 +27,9 @@ _Matches table will be considered to list out the matches conducted in each tour
 ## 2. Listing out the stadium names and number of matches conducted each year
 
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/a270dece-5d41-4da2-8f91-a816cf17c7e3)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5310791f-41c0-4b9a-9015-34b649332691)
+
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
 * Chinaswamy from Bangalore, Eden from Kolkata, Feroz Shah from Delhi, Wankhede from Mumbai, Chepauk from Chennai contributes to the majority by taking the top 5 places
