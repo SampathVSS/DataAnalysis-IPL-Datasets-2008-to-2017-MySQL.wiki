@@ -4,13 +4,10 @@
 ***
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95db3757-df5e-41b5-92da-1a4195745680)
 
+![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
+
 * On average in each tournament 63 matches were played
 * 2011 - 2013 is the most lengthy tournament period compared to the average.
-
-
-
-
-![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
 
 
 **Query :**
@@ -30,6 +27,7 @@ _Matches table will be considered to list out the matches conducted in each tour
 ## 2. Listing out the stadium names and number of matches conducted each year
 
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/a270dece-5d41-4da2-8f91-a816cf17c7e3)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
 * Chinaswamy from Bangalore, Eden from Kolkata, Feroz Shah from Delhi, Wankhede from Mumbai, Chepauk from Chennai contributes to the majority by taking the top 5 places
 
@@ -75,13 +73,13 @@ _With referring to the above CTE table another grouping will be done to summariz
 > FROM cte  
 > GROUP BY venue_name  
 > ORDER BY total_matches DESC  
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
+
 
 
 
 ## 3. Listing out the team names and number of matches played in each tournament
 
-
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c8794fe9-b215-429e-965b-df2f520079f1)
 
 **Query :**
 
@@ -119,7 +117,7 @@ _Combined_team will be grouped to summarize the table by team names and number o
 > GROUP BY team_name, Season_year  
 > ORDER BY total_matches DESC  
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c8794fe9-b215-429e-965b-df2f520079f1)
+
 
 
 
