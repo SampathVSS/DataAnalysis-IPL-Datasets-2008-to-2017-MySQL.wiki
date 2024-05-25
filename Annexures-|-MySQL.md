@@ -3,7 +3,7 @@ This section will provide all the MySQL queries used to achieve the desired resu
 # Tournament Wise Analysis
 
 ## 1. Listing out the number of matches conducted in each year
-***
+
 
 **Query :**
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
