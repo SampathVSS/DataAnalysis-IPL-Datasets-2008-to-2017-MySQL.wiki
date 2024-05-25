@@ -176,7 +176,7 @@ _from the combined_table year wise columns will be created to make the summary t
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9a6158f4-bc86-47b5-a4a4-99aca6a64ad0)
 
-> with match_details AS(  
+`> with match_details AS(  
 > SELECT  
 > match_id,  
 > Striker,  
@@ -217,5 +217,5 @@ _from the combined_table year wise columns will be created to make the summary t
 > sum(md.run_out) as total_run_out  
 > FROM match_details md  
 > JOIN matches m  
-`> ON md.match_id = m.match_id  
+> ON md.match_id = m.match_id  
 > GROUP BY m.Season_year ` 
