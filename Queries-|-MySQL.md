@@ -1,0 +1,1 @@
+This section will provide all the MySQL queries used to achieve the desired results
