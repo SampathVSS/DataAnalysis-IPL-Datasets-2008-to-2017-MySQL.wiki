@@ -117,6 +117,9 @@ _Combined_team will be grouped to summarize the table by team names and number o
 > GROUP BY team_name, Season_year  
 > ORDER BY total_matches DESC  
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c8794fe9-b215-429e-965b-df2f520079f1)
+
+
 
 
 
