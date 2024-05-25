@@ -154,7 +154,9 @@ _from the combined_table year wise columns will be created to make the summary t
 
 ## 4. Tournament wise Key Metrics
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/2a9418df-fd1b-4b9c-914a-7baf34fb4f0d)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d81ebe59-2e45-4cf4-bf5a-a34488c70025)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9a6158f4-bc86-47b5-a4a4-99aca6a64ad0)
 
 
 
