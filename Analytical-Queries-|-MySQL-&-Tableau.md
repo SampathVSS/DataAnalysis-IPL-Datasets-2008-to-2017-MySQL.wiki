@@ -86,6 +86,7 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/75a561e8-e3f7-4439-8b65-bf72e38745d7)
 
+* The increase in total matches played by each team has increased in the period 2011 - 2013 which resulted in making those period as the longest tournament in the given period
 
 **Query :**
 
