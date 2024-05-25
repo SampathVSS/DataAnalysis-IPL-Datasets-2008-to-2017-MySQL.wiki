@@ -2,7 +2,7 @@
 
 ## 1. Listing out the number of matches conducted in each year
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/69aab1e7-5cf1-41a2-87fb-f667a151b596)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/fe54e419-e3d8-431d-a313-822600109655)
 
 
 * On average in each tournament 63 matches were played
