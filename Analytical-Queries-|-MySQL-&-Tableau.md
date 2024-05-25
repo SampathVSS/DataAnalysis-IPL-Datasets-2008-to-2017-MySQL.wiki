@@ -1,7 +1,7 @@
 # Tournament Wise Analysis
 
 ## 1. Listing out the number of matches conducted in each year
-***
+
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95db3757-df5e-41b5-92da-1a4195745680)
 
 * On average in each tournament 63 matches were played
