@@ -203,9 +203,10 @@ _from the combined_table year wise columns will be created to make the summary t
 > WHERE ranking = 1  
 > ORDER BY total_matches DESC  
 
+## 1.4 Demographics of the Players
 
 
-## 4. Tournament wise Key Metrics
+# 2. Key Performance Metrics
 
 **Query :**
 
