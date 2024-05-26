@@ -249,6 +249,15 @@ _from the combined_table year wise columns will be created to make the summary t
 > GROUP BY team_name)  
 > SELECT * FROM team_1_final  
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/07339831-33d9-4d07-9c81-4561d230a6a0)
+
+> SELECT  
+> Country_Name,  
+> COUNT(Country_Name) as total_players,    
+> ROUND(COUNT(Country_Name)*100/(SELECT total FROM (SELECT count(Country_Name) as total from ipl.player)as sub_table),2) as percentage  
+> FROM ipl.player  
+> GROUP BY Country_Name  
+> Order BY total_players DESC  
 
 
 # 2. Key Performance Metrics
