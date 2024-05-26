@@ -1,14 +1,14 @@
-# Quick Insights
+# 1. Quick Insights
 
 
-## 1. Listing out the number of matches conducted in each year
+## 1.1 Listing out the number of matches conducted in each year
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/bcf7d73b-7c45-4177-98c5-93f171a5aa78)
 
 * On average in each tournament 63 matches were played
 * 2011 - 2013 is the most lengthy tournament period compared to the average.
 
-## 2. Listing out the stadium names and number of matches conducted each year
+## 1.2  Number of matches conducted in each year and in each stadium
 
 ![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/a270dece-5d41-4da2-8f91-a816cf17c7e3)
 
@@ -17,7 +17,7 @@
 
 * Chinaswamy from Bangalore, Eden from Kolkata, Feroz Shah from Delhi, Wankhede from Mumbai, Chepauk from Chennai contributes to the majority by taking the top 5 places
 
-## 3. Listing out the team names and number of matches played in each tournament
+## 1.3  Number of matches played by each team in each year in each stadium
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/75a561e8-e3f7-4439-8b65-bf72e38745d7)
 
