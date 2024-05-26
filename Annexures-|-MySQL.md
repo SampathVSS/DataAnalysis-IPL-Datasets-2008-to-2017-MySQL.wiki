@@ -469,6 +469,44 @@ _from the combined_table year wise columns will be created to make the summary t
 > from team_performance  
 > ORDER BY ranking ASC  
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c189ec08-de66-46b1-bdab-a361a576872c)
+
+> WITH match_details AS (  
+> SELECT  
+> Bowler,  
+> SUM(Runs_Scored) AS total_runs,  
+> (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,  
+> COUNT(Runs_Scored) as balls_bowled,  
+> SUM(Extra_runs) as extra_runs,  
+> SUM(Caught) as catches,  
+> (SUM(Bowled)+SUM(Bowler_Wicket)) as bowled,  
+> SUM(Run_out) as run_out  
+> FROM  
+> ipl.ball_by_ball  
+> GROUP BY  
+> Bowler),  
+> team_performance AS (SELECT  
+> p.Player_Name,  
+> SUM(md.balls_bowled) as total_balls_bowled,  
+> SUM(md.total_runs) as total_runs,  
+> SUM(md.dot_balls) as total_dot_balls,  
+> SUM(md.extra_runs) as total_extra_runs,  
+> SUM(md.catches) as total_catches,  
+> SUM(md.bowled) as total_bowled  
+> FROM  
+> match_details md  
+> JOIN  
+> player p ON md.Bowler= p.Player_Id  
+
+> GROUP BY   
+> p.Player_Name)  
+
+> SELECT  
+> *,  
+> DENSE_RANK() OVER (ORDER BY total_bowled DESC) as ranking  
+> from team_performance  
+> ORDER BY ranking ASC  
+
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/52157eff-d3a1-4c92-b76d-5a58bd7a1cda)
 
 > WITH match_details AS (  
