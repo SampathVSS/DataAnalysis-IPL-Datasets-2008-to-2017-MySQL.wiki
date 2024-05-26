@@ -469,13 +469,13 @@ _from the combined_table year wise columns will be created to make the summary t
 > from team_performance  
 > ORDER BY ranking ASC  
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/c189ec08-de66-46b1-bdab-a361a576872c)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/125eedcc-ac19-4169-a289-af420ef84b0f)
 
 > WITH match_details AS (  
 > SELECT  
 > Bowler,  
 > SUM(Runs_Scored) AS total_runs,  
-> (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,  
+> SUM((CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END)) as dot_balls,  
 > COUNT(Runs_Scored) as balls_bowled,  
 > SUM(Extra_runs) as extra_runs,  
 > SUM(Caught) as catches,  
