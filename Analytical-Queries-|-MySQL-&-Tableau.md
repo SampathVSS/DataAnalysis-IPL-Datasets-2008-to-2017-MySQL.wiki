@@ -46,7 +46,7 @@
 
 ## 1. Team Demograhics
 
-Considering the entire data period, almost 55% of the players were from India and the rest were bought from various countries
+Considering the entire data period, almost 55% of the players were from India, and second priority were given to Australian Players and the rest were bought from various countries
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1f248397-2f82-45e8-9c05-cca1e3dfd702)
 
