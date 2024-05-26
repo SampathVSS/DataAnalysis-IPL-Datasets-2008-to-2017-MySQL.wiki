@@ -1,8 +1,8 @@
 This section will provide all the MySQL queries used to achieve the desired results
 
-# Tournament Wise Analysis
+# 1. Quick Insights
 
-## 1. Listing out the number of matches conducted in each year
+## 1.1 Listing out the number of matches conducted in each year
 
 **Query :**
 
@@ -20,7 +20,7 @@ _Matches table will be considered to list out the matches conducted in each tour
 > GROUP BY season_year  
 
 
-## 2. Listing out the stadium names and number of matches conducted each year
+## 1.2  Number of matches conducted in each year and in each stadium
 
 **Query :**
 
@@ -66,7 +66,7 @@ _With referring to the above CTE table another grouping will be done to summariz
 > GROUP BY venue_name  
 > ORDER BY total_matches DESC  
 
-## 3. Listing out the team names and number of matches played in each tournament
+## 1.3  Number of matches played by each team in each year in each stadium
 
 **Query :**
 
