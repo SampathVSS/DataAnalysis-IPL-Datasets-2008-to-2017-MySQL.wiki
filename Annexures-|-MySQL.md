@@ -209,6 +209,8 @@ _from the combined_table year wise columns will be created to make the summary t
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8393afc3-b630-4a04-a4fc-ada9cc4aee76)
 
 **Query :**
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/60b0260f-7b48-45a4-9204-a1adce1f471e)
+
 
 > WITH team_1_sub AS (  
 > SELECT  
@@ -252,6 +254,8 @@ _from the combined_table year wise columns will be created to make the summary t
 
 
 # 2. Key Performance Metrics
+
+## 2.1 Tournament wise Key Metrics
 
 **Query :**
 
