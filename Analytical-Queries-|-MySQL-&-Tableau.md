@@ -102,6 +102,9 @@ Considering the entire data period, almost 55% of the players were from India, a
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1b564adb-c199-4257-91be-af8e221bfce5)
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/efbaf66b-66a4-4f58-aee5-c856414eb9e0)
+
+
 * The majority of the performance is drawn from Australia and South African players apart from the domestic players.
 
 
