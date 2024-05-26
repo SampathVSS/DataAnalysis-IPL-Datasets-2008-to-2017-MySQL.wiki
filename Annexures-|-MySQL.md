@@ -368,6 +368,53 @@ _from the combined_table year wise columns will be created to make the summary t
 > from team_performance  
 > ORDER BY ranking ASC 
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/88b56cc9-f29e-4c0e-a4d9-25c8a6baf338)
+
+> WITH match_details AS (  
+> SELECT  
+> Team_Batting as team_id,  
+> match_id,  
+> Striker,  
+> SUM(Runs_Scored) AS total_runs,  
+> (CASE WHEN (SUM(Runs_Scored)/50 > 1 AND SUM(Runs_Scored)/50 < 2) THEN 1 ELSE 0 END) AS half_century,  
+> (CASE WHEN (SUM(Runs_Scored)/100 >= 1 AND SUM(Runs_Scored)/100 <= 2) THEN 1 ELSE 0 END) AS century,  
+> (CASE WHEN (SUM(Runs_Scored)/200 >= 2 AND SUM(Runs_Scored)/200 <= 3) THEN 1 ELSE 0 END) AS double_century,  
+> (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes,  
+> (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours,  
+> (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,  
+> COUNT(Runs_Scored) as balls_faced,  
+> (SUM(Runs_Scored)/COUNT(Runs_Scored))*100 as strike_rate,  
+> SUM(Extra_runs) as extra_runs,  
+> SUM(Caught) as catches,  
+> (SUM(Bowled)+SUM(Bowler_Wicket)) as bowled,  
+> SUM(Run_out) as run_out  
+> FROM ipl.ball_by_ball  
+> GROUP BY  
+> team_id,  
+> match_id,  
+> Striker),  
+
+> team_performance AS (SELECT  
+> t.Team_Name,  
+> SUM(md.bowled) as total_bowled,  
+> SUM(md.catches) as total_catches,  
+> SUM(md.run_out) as total_run_outs,  
+> SUM(md.extra_runs) as total_extras,  
+> SUM(md.dot_balls) as total_dot_balls  
+> FROM  
+> match_details md  
+> JOIN  
+> matches m ON md.match_id = m.match_id  
+> JOIN  
+> team t ON md.team_id = t.Team_Id  
+> GROUP BY  
+> t.Team_Name)  
+> SELECT  
+> *,  
+> RANK() OVER (ORDER BY total_bowled DESC) as ranking  
+> from team_performance  
+> ORDER BY ranking ASC  
+
 ## 2.3 Player wise Key Metrics
 
 **Query :** 
