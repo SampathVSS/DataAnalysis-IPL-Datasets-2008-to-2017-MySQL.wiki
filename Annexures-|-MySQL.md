@@ -205,10 +205,8 @@ _from the combined_table year wise columns will be created to make the summary t
 
 ## 1.4 Demographics of the Players
 
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8393afc3-b630-4a04-a4fc-ada9cc4aee76)
-
 **Query :**
+
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/60b0260f-7b48-45a4-9204-a1adce1f471e)
 
 
