@@ -70,6 +70,9 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 **Query :**
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8c2f40ab-1f52-481e-b740-d8e379330caf)
+
+
 _Match table will be considered for creating CTE tables for both team 1 and team 2_
 
 > WITH team_1 AS (  
