@@ -75,6 +75,17 @@ Considering the entire data period, almost 55% of the players were from India, a
 * Bangalore team bags more centuries.
 * Mumbai team also made most boundaries amongst all
 
+## 2.3 Player wise Key Metrics
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abfcd553-f522-40a4-8a8c-9438423d9511)
+
+* The ranking was alloted based upon the cummulative total runs scored from 2008 to 2017
+* In the Top 10 there are 3 foriegn players
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/2732578e-1392-4e71-bf23-53f1137ce1ac)
+
+* The ranking was alloted based upon the highest strike rate
+
 
 
 
