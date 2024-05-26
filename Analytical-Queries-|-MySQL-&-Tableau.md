@@ -1,7 +1,7 @@
 # 1. Quick Insights
 
 
-## 1.1 Listing out the number of matches conducted in each year
+## 1.1 Number of Matches conducted in each year and the period of the tournament
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/bcf7d73b-7c45-4177-98c5-93f171a5aa78)
 
