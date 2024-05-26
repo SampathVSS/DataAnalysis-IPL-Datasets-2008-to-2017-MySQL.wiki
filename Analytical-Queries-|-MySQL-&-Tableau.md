@@ -86,6 +86,15 @@ Considering the entire data period, almost 55% of the players were from India, a
 
 * The ranking was alloted based upon the highest strike rate
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abf1dfc6-9d36-48ee-a891-15afcd043d58)
+
+* The ranking was alloted based upon the maximum centuries scored.
+* In the top 3 positions foreign players were more than the domestic players
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1b564adb-c199-4257-91be-af8e221bfce5)
+
+* The majority of the performance is drawn from Australia and South African players apart from the domestic players.
+
 
 
 
