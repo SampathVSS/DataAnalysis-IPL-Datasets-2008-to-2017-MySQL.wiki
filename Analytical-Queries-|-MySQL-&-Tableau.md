@@ -1,4 +1,4 @@
-# Tournament Wise Analysis
+# Quick Insights
 
 
 ## 1. Listing out the number of matches conducted in each year
