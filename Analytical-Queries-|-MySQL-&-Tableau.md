@@ -73,7 +73,13 @@ Considering the entire data period, almost 55% of the players were from India, a
 * The ranking was allocated on the basis of the Total Runs scored till now
 * Mumbai team has made more half centuries in the period
 * Bangalore team bags more centuries.
-* Mumbai team also made most boundaries amongst all
+* Mumbai team also made most boundaries amongst all.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/311ea89f-15b0-4e1f-8f3d-e0c15cd674ef)
+
+* To analyse the bowling performance of each team, the ranking was alloted on the basis of cummulative total bowled count.
+* Mumbai Indians bags the first place with 1011 bowled during the period 2008 to 2017
+* The highest dot balls also acheieved by Mumbai Indians.
 
 ## 2.4 Player wise Key Metrics
 
