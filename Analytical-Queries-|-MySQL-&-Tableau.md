@@ -1,7 +1,5 @@
 # Tournament Wise Analysis
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/05067b0b-c70a-4591-9c4a-efd72acd496c)
-
 
 ## 1. Listing out the number of matches conducted in each year
 
