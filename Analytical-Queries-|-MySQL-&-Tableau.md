@@ -28,7 +28,16 @@
 * Majority of the teams has played its most number of matches in their home ground.
 
 
-## 4. Tournament wise Key Metrics
+## 1.4 Demographics of the Players
+
+Considering the entire data period, almost 55% of the players were from India, and second priority were given to Australian Players and the rest were bought from various countries
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1f248397-2f82-45e8-9c05-cca1e3dfd702)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d6469c36-a5da-4d36-9d14-292fa87285a1)
+
+
+# 2. Key Performance Metrics
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/705f704f-632f-41e8-88a2-1fce1bf1eede)
 
@@ -47,15 +56,7 @@
 
 * Chinnaswamy Stadium from Bangalore, Feroz Shah stadium from Delhi, Eden from Kolkata, Wankhede from Mumbai, Chepauk from Chennai holds the maximum boundaries in the seasons conducted between the data period.
 
-# Team wise Analysis
 
-## 1. Team Demograhics
-
-Considering the entire data period, almost 55% of the players were from India, and second priority were given to Australian Players and the rest were bought from various countries
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1f248397-2f82-45e8-9c05-cca1e3dfd702)
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d6469c36-a5da-4d36-9d14-292fa87285a1)
 
 
 
