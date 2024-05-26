@@ -206,6 +206,51 @@ _from the combined_table year wise columns will be created to make the summary t
 ## 1.4 Demographics of the Players
 
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8393afc3-b630-4a04-a4fc-ada9cc4aee76)
+
+**Query :**
+
+> WITH team_1_sub AS (  
+> SELECT  
+> Match_Id,  
+> Player_team as team_name,  
+> SUM(CASE WHEN Season_year=2008 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2008`,  
+> SUM(CASE WHEN Season_year=2009 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2009`,  
+> SUM(CASE WHEN Season_year=2010 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2010`,  
+> SUM(CASE WHEN Season_year=2011 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2011`,  
+> SUM(CASE WHEN Season_year=2012 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2012`,  
+> SUM(CASE WHEN Season_year=2013 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2013`,  
+> SUM(CASE WHEN Season_year=2014 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2014`,  
+> SUM(CASE WHEN Season_year=2015 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2015`,  
+> SUM(CASE WHEN Season_year=2016 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2016`,  
+> SUM(CASE WHEN Season_year=2017 THEN IF(Country_Name <> "India",ROUND(1/11,3)*100,0) ELSE 0 END) as `2017`,  
+> ROUND(  
+> 	(COUNT(distinct(Player_Id))*100)/  
+> 	(SELECT count(distinct(Player_Id)) FROM ipl.player_match WHERE Country_Name <> "India"),2)  
+>     as Contribution_foreign_players  
+> FROM ipl.player_match  
+> GROUP BY team_name, Match_Id),  
+
+> team_1_final AS (  
+> SELECT  
+> team_name,  
+> ROUND(AVG(`2008`),3) AS `2008`,  
+> ROUND(AVG(`2009`),3) AS `2009`,  
+> ROUND(AVG(`2010`),3) AS `2010`,  
+> ROUND(AVG(`2011`),3) AS `2011`,  
+> ROUND(AVG(`2012`),3) AS `2012`,  
+> ROUND(AVG(`2013`),3) AS `2013`,  
+> ROUND(AVG(`2014`),3) AS `2014`,  
+> ROUND(AVG(`2015`),3) AS `2015`,  
+> ROUND(AVG(`2016`),3) AS `2016`,  
+> ROUND(AVG(`2017`),3) AS `2017`,  
+> ROUND(AVG(Contribution_foreign_players),3) as Contribution_foreign_players  
+> FROM team_1_sub  
+> GROUP BY team_name)  
+> SELECT * FROM team_1_final  
+
+
+
 # 2. Key Performance Metrics
 
 **Query :**
