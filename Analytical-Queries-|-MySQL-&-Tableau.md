@@ -1,4 +1,4 @@
-# Tournament Wise Analysis
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/05067b0b-c70a-4591-9c4a-efd72acd496c)
 
 ## 1. Listing out the number of matches conducted in each year
 
@@ -40,3 +40,13 @@
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7da32555-f706-4795-9e67-4ab6594372cc)
 
 * Chinnaswamy Stadium from Bangalore, Feroz Shah stadium from Delhi, Eden from Kolkata, Wankhede from Mumbai, Chepauk from Chennai holds the maximum boundaries in the seasons conducted between the data period.
+
+# Team wise Analysis
+
+## 1. Team Demograhics
+
+
+
+
+
+
