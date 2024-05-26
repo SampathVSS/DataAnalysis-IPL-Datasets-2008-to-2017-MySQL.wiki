@@ -97,6 +97,9 @@ Considering the entire data period, almost 55% of the players were from India, a
 * The ranking was alloted based upon the maximum centuries scored.
 * In the top 3 positions foreign players were more than the domestic players
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9c077a37-01ae-497a-8a40-154099bdbfd3)
+* The ranking was alloted based upon the total bowled count for the entire period.
+
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1b564adb-c199-4257-91be-af8e221bfce5)
 
 * The majority of the performance is drawn from Australia and South African players apart from the domestic players.
