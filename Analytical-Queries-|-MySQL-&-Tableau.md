@@ -62,13 +62,13 @@ Considering the entire data period, almost 55% of the players were from India, a
 * During the period 2011 to 2013, the total dot balls bowled were highest amongst all the other seasons, and also this is the same period with highest sixes
 * 2013 is the season with most wickets taken by bowled
 
-## 2.1 Stadium wise Key Metrics
+## 2.2 Stadium wise Key Metrics
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7da32555-f706-4795-9e67-4ab6594372cc)
 
 * Chinnaswamy Stadium from Bangalore, Feroz Shah stadium from Delhi, Eden from Kolkata, Wankhede from Mumbai, Chepauk from Chennai holds the maximum boundaries in the seasons conducted between the data period.
 
-## 2.1 Team wise Key Metrics
+## 2.3 Team wise Key Metrics
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b3867190-21aa-46b8-8cab-c86082514771)
 * The ranking was allocated on the basis of the Total Runs scored till now
 * Mumbai team has made more half centuries in the period
