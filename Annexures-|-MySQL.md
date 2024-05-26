@@ -2,7 +2,7 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 # 1. Quick Insights
 
-## 1.1 Listing out the number of matches conducted in each year
+## 1.1 Number of Matches conducted in each year and the period of the tournament
 
 **Query :**
 
