@@ -23,6 +23,11 @@
 
 * The increase in total matches played by each team has increased in the period 2011 - 2013 which resulted in making those period as the longest tournament in the given period
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b62838ab-3456-44ed-a8a7-44f9643c5949)
+
+* Majority of the teams has played its most number of matches in their home ground.
+
+
 ## 4. Tournament wise Key Metrics
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/705f704f-632f-41e8-88a2-1fce1bf1eede)
