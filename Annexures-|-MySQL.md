@@ -319,55 +319,53 @@ _from the combined_table year wise columns will be created to make the summary t
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/696deaa1-977c-4294-8939-9cf240d634d4)
 
-WITH match_details AS (
-    SELECT
-        Team_Batting as team_id,
-        match_id,
-        Striker,
-        SUM(Runs_Scored) AS total_runs,
-        (CASE WHEN (SUM(Runs_Scored)/50 > 1 AND SUM(Runs_Scored)/50 < 2) THEN 1 ELSE 0 END) AS half_century,
-        (CASE WHEN (SUM(Runs_Scored)/100 >= 1 AND SUM(Runs_Scored)/100 <= 2) THEN 1 ELSE 0 END) AS century,
-        (CASE WHEN (SUM(Runs_Scored)/200 >= 2 AND SUM(Runs_Scored)/200 <= 3) THEN 1 ELSE 0 END) AS double_century,
-        (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes,
-        (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours,
-        (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,
-        COUNT(Runs_Scored) as balls_faced,
-        (SUM(Runs_Scored)/COUNT(Runs_Scored))*100 as strike_rate,
-        SUM(Extra_runs) as extra_runs,
-        SUM(Caught) as catches,
-        (SUM(Bowled)+SUM(Bowler_Wicket)) as bowled,
-        SUM(Run_out) as run_out
-    FROM 
-        ipl.ball_by_ball
-    GROUP BY  
-        team_id,
-        match_id,
-        Striker
-),
+> WITH match_details AS ( 
+>     SELECT 
+>         Team_Batting as team_id, 
+>         match_id, 
+>         Striker, 
+>         SUM(Runs_Scored) AS total_runs, 
+>         (CASE WHEN (SUM(Runs_Scored)/50 > 1 AND SUM(Runs_Scored)/50 < 2) THEN 1 ELSE 0 END) AS half_century, 
+>         (CASE WHEN (SUM(Runs_Scored)/100 >= 1 AND SUM(Runs_Scored)/100 <= 2) THEN 1 ELSE 0 END) AS century, 
+>         (CASE WHEN (SUM(Runs_Scored)/200 >= 2 AND SUM(Runs_Scored)/200 <= 3) THEN 1 ELSE 0 END) AS double_century, 
+>         (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes, 
+>         (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours, 
+>         (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls, 
+>         COUNT(Runs_Scored) as balls_faced, 
+>         (SUM(Runs_Scored)/COUNT(Runs_Scored))*100 as strike_rate, 
+>         SUM(Extra_runs) as extra_runs, 
+>         SUM(Caught) as catches, 
+>         (SUM(Bowled)+SUM(Bowler_Wicket)) as bowled, 
+>         SUM(Run_out) as run_out  
+>     FROM  
+>         ipl.ball_by_ball  
+>     GROUP BY    
+>         team_id,  
+>         match_id,  
+>         Striker),  
     
-team_performance AS (SELECT 
-    t.Team_Name, 
-    SUM(md.total_runs) as total_runs,
-    SUM(md.balls_faced) as total_balls_faced,
-    ROUND((SUM(md.total_runs)/SUM(md.balls_faced))*100,2) as avg_strike_rate,
-    SUM(md.half_century) as total_half_centuries,
-    SUM(md.century) as total_centuries,
-    SUM(md.sixes) as total_sixes,
-    SUM(md.fours) as total_fours,
-    SUM(md.dot_balls) as total_dot_balls
-FROM 
-    match_details md
-JOIN 
-    matches m ON md.match_id = m.match_id
-JOIN 
-    team t ON md.team_id = t.Team_Id
-GROUP BY 
-    t.Team_Name)
-    
-SELECT 
-*,
-RANK() OVER (ORDER BY total_runs DESC) as ranking
-from team_performance
-ORDER BY ranking ASC
+> team_performance AS (SELECT   
+>     t.Team_Name,   
+>     SUM(md.total_runs) as total_runs,  
+>     SUM(md.balls_faced) as total_balls_faced,  
+>     ROUND((SUM(md.total_runs)/SUM(md.balls_faced))*100,2) as avg_strike_rate,  
+>     SUM(md.half_century) as total_half_centuries,  
+>     SUM(md.century) as total_centuries,  
+>     SUM(md.sixes) as total_sixes,  
+>     SUM(md.fours) as total_fours,  
+>     SUM(md.dot_balls) as total_dot_balls  
+> FROM  
+>     match_details md  
+> JOIN  
+>     matches m ON md.match_id = m.match_id  
+> JOIN  
+>     team t ON md.team_id = t.Team_Id  
+> GROUP BY  
+>     t.Team_Name)  
+> SELECT  
+> *,  
+> RANK() OVER (ORDER BY total_runs DESC) as ranking  
+> from team_performance  
+> ORDER BY ranking ASC  
 
 
