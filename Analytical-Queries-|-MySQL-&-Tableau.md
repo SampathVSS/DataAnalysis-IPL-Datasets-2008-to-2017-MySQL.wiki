@@ -38,6 +38,9 @@ Considering the entire data period, almost 55% of the players were from India, a
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d428787a-6312-4f55-96aa-b2e92d0b7036)
 
+* Hyderabad, Pune and Gujarat were having more foreign players compared to other teams.
+* The other teams were hovering around 3%-4% of foreign players in their team. 
+
 
 
 # 2. Key Performance Metrics
