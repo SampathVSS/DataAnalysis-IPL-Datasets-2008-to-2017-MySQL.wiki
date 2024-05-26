@@ -181,3 +181,21 @@ _from the combined_table year wise columns will be created to make the summary t
 > JOIN matches m  
 > ON md.match_id = m.match_id  
 > GROUP BY m.Season_year
+
+
+# Team wise Analysis
+
+## 1. Team Demograhics
+
+**Query :** 
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/800ecca7-ca4d-44ec-9e99-e8223d5e2a0b)
+
+
+> SELECT  
+> Country_Name,  
+> COUNT(Country_Name) as total_players,  
+> ROUND(COUNT(Country_Name)*100/(SELECT total FROM (SELECT count(Country_Name) as total from ipl.player)as sub_table),2) as percentage  
+> FROM ipl.player  
+> GROUP BY Country_Name  
+> Order BY total_players DESC  
