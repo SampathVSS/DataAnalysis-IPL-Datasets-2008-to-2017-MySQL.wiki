@@ -75,7 +75,7 @@ Considering the entire data period, almost 55% of the players were from India, a
 * Bangalore team bags more centuries.
 * Mumbai team also made most boundaries amongst all
 
-## 2.3 Player wise Key Metrics
+## 2.4 Player wise Key Metrics
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abfcd553-f522-40a4-8a8c-9438423d9511)
 
