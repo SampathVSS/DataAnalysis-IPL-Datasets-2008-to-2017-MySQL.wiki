@@ -68,6 +68,13 @@ Considering the entire data period, almost 55% of the players were from India, a
 
 * Chinnaswamy Stadium from Bangalore, Feroz Shah stadium from Delhi, Eden from Kolkata, Wankhede from Mumbai, Chepauk from Chennai holds the maximum boundaries in the seasons conducted between the data period.
 
+## 2.1 Team wise Key Metrics
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b3867190-21aa-46b8-8cab-c86082514771)
+* The ranking was allocated on the basis of the Total Runs scored till now
+* Mumbai team has made more half centuries in the period
+* Bangalore team bags more centuries.
+* Mumbai team also made most boundaries amongst all
+
 
 
 
