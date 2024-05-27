@@ -1,4 +1,4 @@
-![IPL-Logo](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95f49f45-a823-4d9a-aa41-525340b7b239)
+![Indian-Premier-League-Logo-2017](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5691d3d0-9325-4be1-b44c-6ee8e0fc8d50)
 
 ***
 
