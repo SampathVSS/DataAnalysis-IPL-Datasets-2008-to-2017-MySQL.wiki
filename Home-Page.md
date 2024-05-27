@@ -13,12 +13,17 @@ This exploration delves into matches played from 2008 to 2017, utilizing data fr
 The dataset comprises five primary categories:
 
 1. Teams: Details of participating teams
+
+Table Name: 	Team
+
+******Team_SK	******: ___Unique ID of the team___
+******Team_Id******:___Unique ID of the team___
+******Team_Name ******: ___Name of the team___
+
 2. Players: Information on players affiliated with each team, including demographic data
 3. Matches: Key summaries of individual matches and their outcomes
 4. Player_Match: Roster of players for each match along with their performance summaries
 5. Ball_by_Ball: Granular data at the ball level
 
-
-## ER Diagram of the Datasets
 
 
