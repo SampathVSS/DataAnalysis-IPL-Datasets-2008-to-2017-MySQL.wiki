@@ -12,7 +12,7 @@ For this project the data was taken for the period of 2008 to 2017
 
 # Exploratory analysis of the datasets
 
-This exploration delves into matches played from 2008 to 2017, utilizing data from Dataworld.com. The subsequent sections offer a comprehensive overview of the analyses conducted using the MySQL platform.
+This exploration delves into matches played from 2008 to 2017, utilizing data from Dataworld.com. The subsequent sections offer a comprehensive overview of the analyses conducted using MySQL, Tableau and Pandas Library.
 
 The dataset comprises five primary categories:
 
