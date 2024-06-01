@@ -1,0 +1,114 @@
+# 1. Quick Insights
+
+
+## 1.1 Number of Matches conducted in each year and the period of the tournament
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/bcf7d73b-7c45-4177-98c5-93f171a5aa78)
+
+* Each tournament averaged 63 matches.
+* The period spanning from 2011 to 2013 stands out as notably longer compared to the average.
+
+## 1.2  Number of matches conducted in each year and in each stadium
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/67b82a5a-05fa-4968-a90d-f0a77480034d)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/58d2c4f1-c447-439a-a705-feeba9fcd96d)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5310791f-41c0-4b9a-9015-34b649332691)
+
+
+* The stadiums contributing the most to match numbers are Chinnaswamy (Bangalore), Eden (Kolkata), Feroz Shah (Delhi), Wankhede (Mumbai), and Chepauk (Chennai).
+
+## 1.3  Number of matches played by each team in each year in each stadium
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/75a561e8-e3f7-4439-8b65-bf72e38745d7)
+
+* Notably, the period from 2011 to 2013 saw a significant increase in matches per team per stadium, extending those tournaments.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b62838ab-3456-44ed-a8a7-44f9643c5949)
+
+* Home stadiums saw the majority of matches for most teams.
+
+
+## 1.4 Demographics of the Players
+
+Over the entire dataset, around 64% of players were Indian, followed by Australian players, with players from various other countries making up the rest.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/61193a28-ca7a-4391-8fc5-92bbe403a557)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d428787a-6312-4f55-96aa-b2e92d0b7036)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/995c2495-3a56-4237-932b-c83885b75f95)
+
+
+* Notably, Hyderabad, Pune, and Gujarat had more foreign players compared to other teams, while others had around 3% to 4% foreign players.
+
+
+
+# 2. Key Performance Metrics
+
+
+## 2.1 Tournament wise Key Metrics
+
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/705f704f-632f-41e8-88a2-1fce1bf1eede)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9a6158f4-bc86-47b5-a4a4-99aca6a64ad0)
+
+* Metrics such as total runs, balls faced, average strike rate, sixes, fours, 50s, and 100s were analyzed.
+* The seasons from 2011 to 2013 were marked by explosive batting with increased boundaries, while the overall strike rate increased post-2014.
+* The 2016 season saw the highest number of sixes, centuries, and half-centuries.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/fc86408d-73d5-42b2-a9f8-35140870dcb2)
+
+* The period from 2011 to 2013 witnessed the highest number of dot balls bowled, coinciding with the highest number of sixes.
+* The 2013 season recorded the most wickets taken by bowled.
+
+## 2.2 Venue wise Key Metrics
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7da32555-f706-4795-9e67-4ab6594372cc)
+
+* Chinnaswamy Stadium (Bangalore), Feroz Shah Stadium (Delhi), Eden (Kolkata), Wankhede (Mumbai), and Chepauk (Chennai) witnessed the maximum boundaries during the data period.
+
+## 2.3 Team wise Key Metrics
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b3867190-21aa-46b8-8cab-c86082514771)
+
+* Rankings based on total runs scored showed Mumbai with the most half-centuries, while Bangalore had the most centuries and Mumbai had the most boundaries overall.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/311ea89f-15b0-4e1f-8f3d-e0c15cd674ef)
+
+* Mumbai Indians led in total bowled counts and also recorded the highest number of dot balls.
+
+## 2.4 Player wise Key Metrics
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abfcd553-f522-40a4-8a8c-9438423d9511)
+
+* Rankings based on total runs scored saw a mix of foreign and domestic players in the top 10.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/2732578e-1392-4e71-bf23-53f1137ce1ac)
+
+* Rankings based on highest strike rates.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abf1dfc6-9d36-48ee-a891-15afcd043d58)
+
+* Rankings based on centuries scored, with foreign players prominent in the top positions.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b2bb6108-362a-464a-ad04-da8ce402e0aa)
+* Rankings based on total bowled counts.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1b564adb-c199-4257-91be-af8e221bfce5)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/efbaf66b-66a4-4f58-aee5-c856414eb9e0)
+
+
+* The majority of the performance is drawn from Australia and South African players apart from the domestic players.
+
+
+
+
+
+
+
+
+
+
