@@ -13,7 +13,7 @@
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/67b82a5a-05fa-4968-a90d-f0a77480034d)
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/58d2c4f1-c447-439a-a705-feeba9fcd96d)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/af512f06-8bdf-4cb6-ba9d-62966c99f78a)
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5310791f-41c0-4b9a-9015-34b649332691)
 
