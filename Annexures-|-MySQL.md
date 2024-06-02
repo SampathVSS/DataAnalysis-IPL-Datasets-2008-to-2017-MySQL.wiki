@@ -418,6 +418,86 @@ GROUP BY
 **sum(md.run_out):** Total number of run-outs in the season.  
 **GROUP BY m.Season_year:** Groups the results by season year.  
 
+## 2.2 Venue wise Key Metrics
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/59717e74-4ea1-4916-b252-5714aea41e88)
+
+**Query :**
+
+USE ipl;  
+
+-- Step 1: Create a Common Table Expression (CTE) to calculate match and striker specific statistics  
+WITH match_details AS (  
+    SELECT  
+        Team_Batting as team_id, -- Team that is batting  
+        match_id, -- Unique identifier for each match  
+        Striker, -- Batsman who faced the ball  
+        SUM(Runs_Scored) AS total_runs, -- Total runs scored by the batsman in the match  
+        -- Flag indicating if the batsman scored a half-century (50-99 runs)  
+        (CASE WHEN (SUM(Runs_Scored) / 50 > 1 AND SUM(Runs_Scored) / 50 < 2) THEN 1 ELSE 0 END) AS half_century,  
+        -- Flag indicating if the batsman scored a century (100-199 runs)  
+        (CASE WHEN (SUM(Runs_Scored) / 100 >= 1 AND SUM(Runs_Scored) / 100 <= 2) THEN 1 ELSE 0 END) AS century,  
+        -- Flag indicating if the batsman scored a double century (200-299 runs)  
+        (CASE WHEN (SUM(Runs_Scored) / 200 >= 2 AND SUM(Runs_Scored) / 200 <= 3) THEN 1 ELSE 0 END) AS double_century,  
+        -- Number of sixes hit by the batsman  
+        (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes,  
+        -- Number of fours hit by the batsman  
+        (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours,  
+        -- Number of dot balls (balls with zero runs) faced by the batsman  
+        (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,  
+        COUNT(Runs_Scored) as balls_faced, -- Total number of balls faced by the batsman  
+        -- Strike rate of the batsman (calculated as total runs per 100 balls faced)  
+        (SUM(Runs_Scored) / COUNT(Runs_Scored)) * 100 as strike_rate,  
+        SUM(Extra_runs) as extra_runs, -- Total extra runs (wides, no-balls, etc.) contributed by the batsman  
+        SUM(Caught) as catches, -- Number of catches taken by the batsman  
+        (SUM(Bowled) + SUM(Bowler_Wicket)) as bowled, -- Total number of batsmen bowled out by the bowler  
+        SUM(Run_out) as run_out -- Number of run-outs involving the batsman  
+    FROM  
+        ipl.ball_by_ball  
+    GROUP BY  
+        team_id,  
+        match_id,  
+        Striker  
+),  
+
+-- Step 2: Calculate team performance based on the match details  
+team_performance AS (  
+    SELECT  
+        m.venue_name, -- Venue of the match  
+        SUM(md.total_runs) as total_runs, -- Total runs scored by the team  
+        SUM(md.balls_faced) as total_balls_faced, -- Total balls faced by the team  
+        -- Average strike rate of the team  
+        ROUND((SUM(md.total_runs) / SUM(md.balls_faced)) * 100, 2) as avg_strike_rate,  
+        SUM(md.half_century) as total_half_centuries, -- Total half-centuries scored by the team  
+        SUM(md.century) as total_centuries, -- Total centuries scored by the team  
+        SUM(md.sixes) as total_sixes, -- Total sixes hit by the team  
+        SUM(md.fours) as total_fours, -- Total fours hit by the team  
+        SUM(md.dot_balls) as total_dot_balls -- Total dot balls faced by the team  
+    FROM  
+        match_details md  
+    JOIN  
+        matches m ON md.match_id = m.match_id -- Join with matches to get match details  
+    JOIN  
+        team t ON md.team_id = t.Team_Id -- Join with team to get team details  
+    GROUP BY  
+        t.Team_Name, -- Group by team name to get team performance  
+        m.venue_name -- Group by venue to get venue specific performance  
+)  
+
+-- Step 3: Rank the teams based on their total runs  
+SELECT  
+    *,  
+    RANK() OVER (ORDER BY total_runs DESC) as ranking -- Rank teams based on total runs scored  
+FROM  
+    team_performance  
+ORDER BY  
+    ranking ASC; -- Order the results by ranking in ascending order  
+
+**Explanation :**
+
+**Ranking the teams:** The RANK() function ranks teams based on the total runs scored.
+**Ordering the results:** The results are ordered by the ranking in ascending order, so the team with the most runs is ranked first.
+
 
 
 ## 2.3 Team wise Key Metrics
