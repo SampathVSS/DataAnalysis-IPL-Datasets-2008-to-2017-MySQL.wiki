@@ -94,71 +94,90 @@ _In the final SELECT statement:_
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8c2f40ab-1f52-481e-b740-d8e379330caf)
 
-
 _Match table will be considered for creating CTE tables for both team 1 and team 2_
 
--- Step 1: Define CTE for Team 1
-WITH team_1 AS (
-    SELECT
-        Team1 AS team_name,
-        SUM(CASE WHEN Season_year = 2008 THEN 1 ELSE 0 END) AS `2008`,  -- Matches in 2008
-        SUM(CASE WHEN Season_year = 2009 THEN 1 ELSE 0 END) AS `2009`,  -- Matches in 2009
-        SUM(CASE WHEN Season_year = 2010 THEN 1 ELSE 0 END) AS `2010`,  -- Matches in 2010
-        SUM(CASE WHEN Season_year = 2011 THEN 1 ELSE 0 END) AS `2011`,  -- Matches in 2011
-        SUM(CASE WHEN Season_year = 2012 THEN 1 ELSE 0 END) AS `2012`,  -- Matches in 2012
-        SUM(CASE WHEN Season_year = 2013 THEN 1 ELSE 0 END) AS `2013`,  -- Matches in 2013
-        SUM(CASE WHEN Season_year = 2014 THEN 1 ELSE 0 END) AS `2014`,  -- Matches in 2014
-        SUM(CASE WHEN Season_year = 2015 THEN 1 ELSE 0 END) AS `2015`,  -- Matches in 2015
-        SUM(CASE WHEN Season_year = 2016 THEN 1 ELSE 0 END) AS `2016`,  -- Matches in 2016
-        SUM(CASE WHEN Season_year = 2017 THEN 1 ELSE 0 END) AS `2017`,  -- Matches in 2017
-        COUNT(match_id) AS number_of_matches  -- Total matches for Team1
-    FROM matches
-    GROUP BY team_name
-),
+-- Step 1: Define CTE for Team 1  
+WITH team_1 AS (  
+    SELECT  
+        Team1 AS team_name,  
+        SUM(CASE WHEN Season_year = 2008 THEN 1 ELSE 0 END) AS `2008`,  -- Matches in 2008  
+        SUM(CASE WHEN Season_year = 2009 THEN 1 ELSE 0 END) AS `2009`,  -- Matches in 2009  
+        SUM(CASE WHEN Season_year = 2010 THEN 1 ELSE 0 END) AS `2010`,  -- Matches in 2010  
+        SUM(CASE WHEN Season_year = 2011 THEN 1 ELSE 0 END) AS `2011`,  -- Matches in 2011  
+        SUM(CASE WHEN Season_year = 2012 THEN 1 ELSE 0 END) AS `2012`,  -- Matches in 2012  
+        SUM(CASE WHEN Season_year = 2013 THEN 1 ELSE 0 END) AS `2013`,  -- Matches in 2013  
+        SUM(CASE WHEN Season_year = 2014 THEN 1 ELSE 0 END) AS `2014`,  -- Matches in 2014  
+        SUM(CASE WHEN Season_year = 2015 THEN 1 ELSE 0 END) AS `2015`,  -- Matches in 2015  
+        SUM(CASE WHEN Season_year = 2016 THEN 1 ELSE 0 END) AS `2016`,  -- Matches in 2016  
+        SUM(CASE WHEN Season_year = 2017 THEN 1 ELSE 0 END) AS `2017`,  -- Matches in 2017  
+        COUNT(match_id) AS number_of_matches  -- Total matches for Team1  
+    FROM matches  
+    GROUP BY team_name  
+),  
 
--- Step 2: Define CTE for Team 2
-team_2 AS (
-    SELECT
-        Team2 AS team_name,
-        SUM(CASE WHEN Season_year = 2008 THEN 1 ELSE 0 END) AS `2008`,  -- Matches in 2008
-        SUM(CASE WHEN Season_year = 2009 THEN 1 ELSE 0 END) AS `2009`,  -- Matches in 2009
-        SUM(CASE WHEN Season_year = 2010 THEN 1 ELSE 0 END) AS `2010`,  -- Matches in 2010
-        SUM(CASE WHEN Season_year = 2011 THEN 1 ELSE 0 END) AS `2011`,  -- Matches in 2011
-        SUM(CASE WHEN Season_year = 2012 THEN 1 ELSE 0 END) AS `2012`,  -- Matches in 2012
-        SUM(CASE WHEN Season_year = 2013 THEN 1 ELSE 0 END) AS `2013`,  -- Matches in 2013
-        SUM(CASE WHEN Season_year = 2014 THEN 1 ELSE 0 END) AS `2014`,  -- Matches in 2014
-        SUM(CASE WHEN Season_year = 2015 THEN 1 ELSE 0 END) AS `2015`,  -- Matches in 2015
-        SUM(CASE WHEN Season_year = 2016 THEN 1 ELSE 0 END) AS `2016`,  -- Matches in 2016
-        SUM(CASE WHEN Season_year = 2017 THEN 1 ELSE 0 END) AS `2017`,  -- Matches in 2017
-        COUNT(match_id) AS number_of_matches  -- Total matches for Team2
-    FROM matches
-    GROUP BY team_name
-),
+-- Step 2: Define CTE for Team 2  
+team_2 AS (  
+    SELECT  
+        Team2 AS team_name,  
+        SUM(CASE WHEN Season_year = 2008 THEN 1 ELSE 0 END) AS `2008`,  -- Matches in 2008  
+        SUM(CASE WHEN Season_year = 2009 THEN 1 ELSE 0 END) AS `2009`,  -- Matches in 2009  
+        SUM(CASE WHEN Season_year = 2010 THEN 1 ELSE 0 END) AS `2010`,  -- Matches in 2010  
+        SUM(CASE WHEN Season_year = 2011 THEN 1 ELSE 0 END) AS `2011`,  -- Matches in 2011  
+        SUM(CASE WHEN Season_year = 2012 THEN 1 ELSE 0 END) AS `2012`,  -- Matches in 2012  
+        SUM(CASE WHEN Season_year = 2013 THEN 1 ELSE 0 END) AS `2013`,  -- Matches in 2013  
+        SUM(CASE WHEN Season_year = 2014 THEN 1 ELSE 0 END) AS `2014`,  -- Matches in 2014  
+        SUM(CASE WHEN Season_year = 2015 THEN 1 ELSE 0 END) AS `2015`,  -- Matches in 2015  
+        SUM(CASE WHEN Season_year = 2016 THEN 1 ELSE 0 END) AS `2016`,  -- Matches in 2016  
+        SUM(CASE WHEN Season_year = 2017 THEN 1 ELSE 0 END) AS `2017`,  -- Matches in 2017  
+        COUNT(match_id) AS number_of_matches  -- Total matches for Team2  
+    FROM matches  
+    GROUP BY team_name  
+),  
 
--- Step 3: Combine the CTE tables
-combined_team AS (
-    SELECT * FROM team_1
-    UNION ALL
-    SELECT * FROM team_2
-)
+-- Step 3: Combine the CTE tables  
+combined_team AS (  
+    SELECT * FROM team_1  
+    UNION ALL  
+    SELECT * FROM team_2  
+)  
 
--- Step 4: Summarize the results by team name
-SELECT
-    team_name,
-    SUM(`2008`) AS `2008`,  -- Sum of matches in 2008 for each team
-    SUM(`2009`) AS `2009`,  -- Sum of matches in 2009 for each team
-    SUM(`2010`) AS `2010`,  -- Sum of matches in 2010 for each team
-    SUM(`2011`) AS `2011`,  -- Sum of matches in 2011 for each team
-    SUM(`2012`) AS `2012`,  -- Sum of matches in 2012 for each team
-    SUM(`2013`) AS `2013`,  -- Sum of matches in 2013 for each team
-    SUM(`2014`) AS `2014`,  -- Sum of matches in 2014 for each team
-    SUM(`2015`) AS `2015`,  -- Sum of matches in 2015 for each team
-    SUM(`2016`) AS `2016`,  -- Sum of matches in 2016 for each team
-    SUM(`2017`) AS `2017`,  -- Sum of matches in 2017 for each team
-    SUM(number_of_matches) AS total_matches  -- Sum of total matches for each team
-FROM combined_team
-GROUP BY team_name
-ORDER BY total_matches DESC;  -- Order by total matches in descending order
+-- Step 4: Summarize the results by team name  
+SELECT  
+    team_name,  
+    SUM(`2008`) AS `2008`,  -- Sum of matches in 2008 for each team  
+    SUM(`2009`) AS `2009`,  -- Sum of matches in 2009 for each team  
+    SUM(`2010`) AS `2010`,  -- Sum of matches in 2010 for each team  
+    SUM(`2011`) AS `2011`,  -- Sum of matches in 2011 for each team  
+    SUM(`2012`) AS `2012`,  -- Sum of matches in 2012 for each team  
+    SUM(`2013`) AS `2013`,  -- Sum of matches in 2013 for each team  
+    SUM(`2014`) AS `2014`,  -- Sum of matches in 2014 for each team  
+    SUM(`2015`) AS `2015`,  -- Sum of matches in 2015 for each team  
+    SUM(`2016`) AS `2016`,  -- Sum of matches in 2016 for each team  
+    SUM(`2017`) AS `2017`,  -- Sum of matches in 2017 for each team  
+    SUM(number_of_matches) AS total_matches  -- Sum of total matches for each team  
+FROM combined_team  
+GROUP BY team_name  
+ORDER BY total_matches DESC;  -- Order by total matches in descending order  
+
+**Explanation :**
+
+**WITH team_1 AS (...):** Creates a CTE for Team 1 with the number of matches played in each year.
+**Team1 AS team_name:** Renames the Team1 column to team_name.
+**SUM(CASE WHEN Season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for each year.
+**COUNT(match_id):** Counts the total number of matches for Team1.
+**GROUP BY team_name:** Groups the results by team name.
+**WITH team_2 AS (...):** Creates a CTE for Team 2 with the number of matches played in each year.
+**Team2 AS team_name:** Renames the Team2 column to team_name.
+**SUM(CASE WHEN Season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for each year.
+**COUNT(match_id):** Counts the total number of matches for Team2.
+**GROUP BY team_name:** Groups the results by team name.
+**combined_team AS (...):** Combines the results of team_1 and team_2 using UNION ALL.
+**UNION ALL:** Combines the rows from both CTEs, keeping duplicates.
+**SELECT ... FROM combined_team:** Summarizes the results by team name.
+****SUM(YYYY):** Sums the number of matches for each year for each team.**
+**SUM(number_of_matches):** Sums the total matches for each team.
+**GROUP BY team_name:** Groups the final results by team name.
+**ORDER BY total_matches DESC:** Orders the final results by total matches in descending order.
 
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8d8c894b-3de1-41c2-8887-bb99581a7913)
