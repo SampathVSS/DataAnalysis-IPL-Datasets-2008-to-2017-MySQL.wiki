@@ -6,8 +6,6 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Query :**
 
-_Matches table will be considered to list out the matches conducted in each tournament.The output will be arrived by using the Grouping and count function_
-  
 > SELECT  
 > Season_Year,  
 > count(*) as total_matches,  
