@@ -162,6 +162,7 @@ ORDER BY total_matches DESC;  -- Order by total matches in descending order
 **Explanation :**
 
 **WITH team_1 AS (...):** Creates a CTE for Team 1 with the number of matches played in each year.  
+
 **Team1 AS team_name:** Renames the Team1 column to team_name.  
 **SUM(CASE WHEN Season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for each year.  
 **COUNT(match_id):** Counts the total number of matches for Team1.  
@@ -174,7 +175,7 @@ ORDER BY total_matches DESC;  -- Order by total matches in descending order
 **combined_team AS (...):** Combines the results of team_1 and team_2 using UNION ALL.  
 **UNION ALL:** Combines the rows from both CTEs, keeping duplicates.  
 **SELECT ... FROM combined_team:** Summarizes the results by team name.  
-****SUM(YYYY):** Sums the number of matches for each year for each team.  
+**SUM(YYYY):** Sums the number of matches for each year for each team.  
 **SUM(number_of_matches):** Sums the total matches for each team.  
 **GROUP BY team_name:** Groups the final results by team name.  
 **ORDER BY total_matches DESC:** Orders the final results by total matches in descending order.  
