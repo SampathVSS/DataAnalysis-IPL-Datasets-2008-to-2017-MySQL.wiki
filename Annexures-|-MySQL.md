@@ -6,14 +6,14 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Query :**
 
-> SELECT  
-> Season_Year,  
-> count(*) as total_matches,  
-> min(match_date) as start_date,  
-> max(match_date) as end_date,  
-> DATEDIFF(max(match_date),min(match_date)) as period_of_tournament  
-> FROM matches  
-> GROUP BY season_year  
+SELECT  
+Season_Year,  
+count(*) as total_matches,  
+min(match_date) as start_date,  
+max(match_date) as end_date,  
+DATEDIFF(max(match_date),min(match_date)) as period_of_tournament  
+FROM matches  
+GROUP BY season_year  
 
 **Explanation :**
 
@@ -81,10 +81,10 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 _In the final SELECT statement:_
 
-**SUM(YYYY):** Sums the matches for each year for each venue.
-**SUM(total_matches):** Sums the total matches for each venue.
-**GROUP BY venue_name:** Groups the final results by venue name.
-**ORDER BY total_matches DESC:** Orders the final results by total matches in descending order.
+**SUM(YYYY):** Sums the matches for each year for each venue.  
+**SUM(total_matches):** Sums the total matches for each venue.  
+**GROUP BY venue_name:** Groups the final results by venue name.  
+**ORDER BY total_matches DESC:** Orders the final results by total matches in descending order.  
 
 ## 1.3  Number of matches played by each team in each year in each stadium
 
