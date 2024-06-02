@@ -66,7 +66,7 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 ## 2.2 Venue wise Key Metrics
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7da32555-f706-4795-9e67-4ab6594372cc)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/81784da1-f846-4c6a-a89c-61ab6aefbd2d)
 
 * Chinnaswamy Stadium (Bangalore), Feroz Shah Stadium (Delhi), Eden (Kolkata), Wankhede (Mumbai), and Chepauk (Chennai) witnessed the maximum boundaries during the data period.
 
