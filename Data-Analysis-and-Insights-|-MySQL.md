@@ -14,6 +14,8 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
+_[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#12--number-of-matches-conducted-in-each-year-and-in-each-stadium)_
+
 * The stadiums contributing the most to match numbers are Chinnaswamy (Bangalore), Eden (Kolkata), Feroz Shah (Delhi), Wankhede (Mumbai), and Chepauk (Chennai).
 
 ## 1.3  Number of matches played by each team in each year in each stadium
@@ -25,6 +27,8 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b62838ab-3456-44ed-a8a7-44f9643c5949)
 
 * Home stadiums saw the majority of matches for most teams.
+
+_[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#13--number-of-matches-played-by-each-team-in-each-year-in-each-stadium)_
 
 
 ## 1.4 Demographics of the Players
@@ -40,6 +44,7 @@ Over the entire dataset, around 55% of players were Indian, followed by Australi
 
 * Country wise participation in the entire period. After India, Austraila and South African players were given importance in the squad
 
+_[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#14-demographics-of-the-players)_
 
 
 # 2. Key Performance Metrics
