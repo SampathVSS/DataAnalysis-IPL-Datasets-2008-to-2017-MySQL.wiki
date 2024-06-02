@@ -162,7 +162,6 @@ ORDER BY total_matches DESC;  -- Order by total matches in descending order
 **Explanation :**
 
 **WITH team_1 AS (...):** Creates a CTE for Team 1 with the number of matches played in each year.  
-
 **Team1 AS team_name:** Renames the Team1 column to team_name.  
 **SUM(CASE WHEN Season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for each year.  
 **COUNT(match_id):** Counts the total number of matches for Team1.  
