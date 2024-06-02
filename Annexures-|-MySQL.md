@@ -420,7 +420,7 @@ GROUP BY
 
 
 
-## 2.2 Team wise Key Metrics
+## 2.3 Team wise Key Metrics
 
 **Query : **
 
@@ -522,7 +522,7 @@ GROUP BY
 > from team_performance  
 > ORDER BY ranking ASC  
 
-## 2.3 Player wise Key Metrics
+## 2.4 Player wise Key Metrics
 
 **Query :** 
 
