@@ -17,14 +17,14 @@ _Matches table will be considered to list out the matches conducted in each tour
 > FROM matches  
 > GROUP BY season_year  
 
-Explanation :
+**Explanation :**
 
-- Season_Year: The year of the IPL season.
-- COUNT(*): Counts the total number of matches in each season.
-- MIN(match_date): Finds the earliest match date in the season.
-- MAX(match_date): Finds the latest match date in the season.
-- DATEDIFF(MAX(match_date), MIN(match_date)): Calculates the duration of the tournament in days.
-- GROUP BY Season_Year: Groups the results by season year.
+- **Season_Year:** The year of the IPL season.
+- **COUNT(*):** Counts the total number of matches in each season.
+- **MIN(match_date):** Finds the earliest match date in the season.
+- **MAX(match_date):** Finds the latest match date in the season.
+- **DATEDIFF(MAX(match_date), MIN(match_date)):** Calculates the duration of the tournament in days.
+- **GROUP BY Season_Year:** Groups the results by season year.
 
 
 ## 1.2  Number of matches conducted in each year and in each stadium
