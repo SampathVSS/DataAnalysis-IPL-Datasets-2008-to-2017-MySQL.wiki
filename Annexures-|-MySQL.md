@@ -17,7 +17,7 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Explanation :**
 
-- **Season_Year:** The year of the IPL season.
+- **Season_Year:** The year of the IPL season.  
 - **COUNT(*):** Counts the total number of matches in each season.
 - **MIN(match_date):** Finds the earliest match date in the season.
 - **MAX(match_date):** Finds the latest match date in the season.
@@ -72,12 +72,12 @@ _With referring to the above CTE table another grouping will be done to summariz
 
 **Explanation:**
 
-**WITH cte AS (...):** Defines a Common Table Expression to calculate matches per venue per season.
-**venue_name:** The name of the venue where the matches were conducted.
-**SUM(CASE WHEN season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for the given year.
-**COUNT(*):** Counts the total number of matches in each venue.
-**GROUP BY season_year, venue_name:** Groups the results by season year and venue name.
-**ORDER BY total_matches DESC:** Orders the results by total matches in descending order.
+**WITH cte AS (...):** Defines a Common Table Expression to calculate matches per venue per season.  
+**venue_name:** The name of the venue where the matches were conducted.  
+**SUM(CASE WHEN season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for the given year.  
+**COUNT(*):** Counts the total number of matches in each venue.  
+**GROUP BY season_year, venue_name:** Groups the results by season year and venue name.  
+**ORDER BY total_matches DESC:** Orders the results by total matches in descending order.  
 
 _In the final SELECT statement:_
 
