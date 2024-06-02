@@ -352,49 +352,71 @@ ORDER BY total_players DESC;
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9a6158f4-bc86-47b5-a4a4-99aca6a64ad0)
 
-> with match_details AS(  
-> SELECT  
-> match_id,  
-> Striker,  
-> SUM(Runs_Scored) AS total_runs,  
-> (CASE WHEN (SUM(Runs_Scored)/50 > 1 AND SUM(Runs_Scored)/50 < 2) THEN 1 ELSE 0 END) AS half_century,  
-> (CASE WHEN (SUM(Runs_Scored)/100 >= 1 AND SUM(Runs_Scored)/100 <= 2) THEN 1 ELSE 0 END) AS century,  
-> (CASE WHEN (SUM(Runs_Scored)/200 >= 2 AND SUM(Runs_Scored)/200 <= 3) THEN 1 ELSE 0 END) AS double_century,  
-> (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes,  
-> (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours,  
-> (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,  
-> count(Runs_Scored) as balls_faced,  
-> (SUM(Runs_Scored)/count(Runs_Scored))*100 as strike_rate,  
-> sum(Extra_runs) as extra_runs,  
-> SUM(Caught) as catches,  
-> (SUM(Bowled)+sum(Bowler_Wicket)) as bowled,  
-> SUM(Run_out) as run_out  
-> FROM  
-> ipl.ball_by_ball  
-> GROUP BY  
-> match_id,  
-> Striker  
-> ORDER BY  
-> total_runs DESC)  
-    
-> SELECT  
-> m.Season_year,   
-> sum(md.total_runs) as total_runs,  
-> sum(md.balls_faced) as total_balls_faced,  
-> ROUND((sum(md.total_runs)/sum(md.balls_faced))*100,2) as avg_strike_rate,  
-> sum(md.half_century) as total_half_centuries,  
-> sum(md.century) as total_centuries,  
-> SUM(md.sixes) as total_sixes,  
-> SUM(md.fours) as total_fours,  
-> SUM(md.dot_balls) as total_dot_balls,  
-> sum(md.extra_runs) as total_extra_runs,  
-> sum(md.catches) as total_catches,  
-> sum(md.bowled) as total_bowled,  
-> sum(md.run_out) as total_run_out  
-> FROM match_details md  
-> JOIN matches m  
-> ON md.match_id = m.match_id  
-> GROUP BY m.Season_year
+WITH match_details AS (  
+    SELECT  
+        match_id,  
+        Striker,  
+        SUM(Runs_Scored) AS total_runs,  
+        (CASE WHEN (SUM(Runs_Scored) / 50 > 1 AND SUM(Runs_Scored) / 50 < 2) THEN 1 ELSE 0 END) AS half_century,  
+        (CASE WHEN (SUM(Runs_Scored) / 100 >= 1 AND SUM(Runs_Scored) / 100 <= 2) THEN 1 ELSE 0 END) AS century,  
+        (CASE WHEN (SUM(Runs_Scored) / 200 >= 2 AND SUM(Runs_Scored) / 200 <= 3) THEN 1 ELSE 0 END) AS double_century,  
+        (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes,  
+        (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours,  
+        (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,  
+        count(Runs_Scored) as balls_faced,  
+        (SUM(Runs_Scored) / count(Runs_Scored)) * 100 as strike_rate,  
+        sum(Extra_runs) as extra_runs,  
+        SUM(Caught) as catches,  
+        (SUM(Bowled) + sum(Bowler_Wicket)) as bowled,  
+        SUM(Run_out) as run_out  
+    FROM  
+        ipl.ball_by_ball  
+    GROUP BY  
+        match_id,  
+        Striker  
+    ORDER BY  
+        total_runs DESC  
+)  
+
+SELECT  
+    m.Season_year,  
+    sum(md.total_runs) as total_runs,  
+    sum(md.balls_faced) as total_balls_faced,  
+    ROUND((sum(md.total_runs) / sum(md.balls_faced)) * 100, 2) as avg_strike_rate,  
+    sum(md.half_century) as total_half_centuries,  
+    sum(md.century) as total_centuries,  
+    SUM(md.sixes) as total_sixes,  
+    SUM(md.fours) as total_fours,  
+    SUM(md.dot_balls) as total_dot_balls,  
+    sum(md.extra_runs) as total_extra_runs,  
+    sum(md.catches) as total_catches,  
+    sum(md.bowled) as total_bowled,  
+    sum(md.run_out) as total_run_out  
+FROM  
+    match_details md  
+JOIN  
+    matches m  
+ON  
+    md.match_id = m.match_id  
+GROUP BY  
+    m.Season_year  
+
+**Explanation :**
+**m.Season_year:** The year of the IPL season.
+**sum(md.total_runs):** Total runs scored across all matches in the season.
+**sum(md.balls_faced):** Total number of balls faced across all matches in the season.
+**ROUND((sum(md.total_runs) / sum(md.balls_faced)) * 100, 2):** Average strike rate of batsmen across all matches in the season.
+**sum(md.half_century): **Total number of half-centuries scored in the season.
+**sum(md.century):** Total number of centuries scored in the season.
+**SUM(md.sixes):** Total number of sixes hit in the season.
+**SUM(md.fours):** Total number of fours hit in the season.
+**SUM(md.dot_balls):** Total number of dot balls faced in the season.
+**sum(md.extra_runs):** Total number of extra runs in the season.
+**sum(md.catches):** Total number of catches taken in the season.
+**sum(md.bowled):** Total number of batsmen bowled out in the season.
+**sum(md.run_out):** Total number of run-outs in the season.
+**GROUP BY m.Season_year:** Groups the results by season year.
+
 
 
 ## 2.3 Team wise Key Metrics
