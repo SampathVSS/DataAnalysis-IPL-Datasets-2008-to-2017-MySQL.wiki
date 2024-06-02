@@ -6,7 +6,19 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Query :**
 
-![image](https://github.com/SampathVSS/Data-Analysis-MySQL/assets/170193799/95162631-9184-4e20-9cff-1fcbe73e200b)
+-- Query to list out the matches conducted in each IPL tournament
+
+-- Select the season year, total number of matches, start date, end date, and tournament duration
+SELECT 
+    Season_Year,                                         -- Extract the year of the season
+    COUNT(*) AS total_matches,                           -- Count the total number of matches in the season
+    MIN(match_date) AS start_date,                       -- Get the earliest match date in the season
+    MAX(match_date) AS end_date,                         -- Get the latest match date in the season
+    DATEDIFF(MAX(match_date), MIN(match_date)) AS period_of_tournament -- Calculate the duration of the tournament in days
+FROM 
+    matches                                              -- Table containing match data
+GROUP BY 
+    Season_Year                                          -- Group the results by season year
 
 _Matches table will be considered to list out the matches conducted in each tournament.The output will be arrived by using the Grouping and count function_
   
