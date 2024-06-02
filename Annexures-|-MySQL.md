@@ -33,42 +33,42 @@ GROUP BY season_year
 
 _This query uses a Common Table Expression (CTE) to list the number of matches conducted in each venue for each season year. The final output will summarize the matches conducted in each stadium across different years._
  
-> WITH cte AS  
-> (SELECT  
-> venue_name,  
-> SUM(CASE WHEN season_year = 2008 THEN 1 ELSE 0 END) AS `2008`,  
-> SUM(CASE WHEN season_year = 2009 THEN 1 ELSE 0 END) AS `2009`,  
-> SUM(CASE WHEN season_year = 2010 THEN 1 ELSE 0 END) AS `2010`,  
-> SUM(CASE WHEN season_year = 2011 THEN 1 ELSE 0 END) AS `2011`,  
-> SUM(CASE WHEN season_year = 2012 THEN 1 ELSE 0 END) AS `2012`,  
-> SUM(CASE WHEN season_year = 2013 THEN 1 ELSE 0 END) AS `2013`,  
-> SUM(CASE WHEN season_year = 2014 THEN 1 ELSE 0 END) AS `2014`,  
-> SUM(CASE WHEN season_year = 2015 THEN 1 ELSE 0 END) AS `2015`,  
-> SUM(CASE WHEN season_year = 2016 THEN 1 ELSE 0 END) AS `2016`,  
-> SUM(CASE WHEN season_year = 2017 THEN 1 ELSE 0 END) AS `2017`,  
-> count(*) as total_matches  
-> FROM ipl.matches  
-> GROUP BY season_year,venue_name  
-> ORDER BY total_matches DESC)  
+WITH cte AS  
+(SELECT  
+venue_name,  
+SUM(CASE WHEN season_year = 2008 THEN 1 ELSE 0 END) AS `2008`,  
+SUM(CASE WHEN season_year = 2009 THEN 1 ELSE 0 END) AS `2009`,  
+SUM(CASE WHEN season_year = 2010 THEN 1 ELSE 0 END) AS `2010`,  
+SUM(CASE WHEN season_year = 2011 THEN 1 ELSE 0 END) AS `2011`,  
+SUM(CASE WHEN season_year = 2012 THEN 1 ELSE 0 END) AS `2012`,  
+SUM(CASE WHEN season_year = 2013 THEN 1 ELSE 0 END) AS `2013`,  
+SUM(CASE WHEN season_year = 2014 THEN 1 ELSE 0 END) AS `2014`,  
+SUM(CASE WHEN season_year = 2015 THEN 1 ELSE 0 END) AS `2015`,  
+SUM(CASE WHEN season_year = 2016 THEN 1 ELSE 0 END) AS `2016`,  
+SUM(CASE WHEN season_year = 2017 THEN 1 ELSE 0 END) AS `2017`,  
+count(*) as total_matches  
+FROM ipl.matches  
+GROUP BY season_year,venue_name  
+ORDER BY total_matches DESC)  
  
 _With referring to the above CTE table another grouping will be done to summarize the table between stadium name and season years_
 
-> SELECT  
-> venue_name,  
-> SUM(`2008`) as `2008`,  
-> SUM(`2009`) as `2009`,  
-> SUM(`2010`) as `2010`,  
-> SUM(`2011`) as `2011`,  
-> SUM(`2012`) as `2012`,  
-> SUM(`2013`) as `2013`,  
-> SUM(`2014`) as `2014`,  
-> SUM(`2015`) as `2015`,  
-> SUM(`2016`) as `2016`,  
-> SUM(`2017`) as `2017`,  
-> SUM(total_matches) as total_matches  
-> FROM cte  
-> GROUP BY venue_name  
-> ORDER BY total_matches DESC  
+SELECT  
+venue_name,  
+SUM(`2008`) as `2008`,  
+SUM(`2009`) as `2009`,  
+SUM(`2010`) as `2010`,  
+SUM(`2011`) as `2011`,  
+SUM(`2012`) as `2012`,  
+SUM(`2013`) as `2013`,  
+SUM(`2014`) as `2014`,  
+SUM(`2015`) as `2015`,  
+SUM(`2016`) as `2016`,  
+SUM(`2017`) as `2017`,  
+SUM(total_matches) as total_matches  
+FROM cte  
+GROUP BY venue_name  
+ORDER BY total_matches DESC  
 
 **Explanation:**
 
