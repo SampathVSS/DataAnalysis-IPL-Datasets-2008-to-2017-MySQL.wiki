@@ -420,7 +420,7 @@ GROUP BY
 
 
 
-## 2.3 Team wise Key Metrics
+## 2.2 Team wise Key Metrics
 
 **Query : **
 
