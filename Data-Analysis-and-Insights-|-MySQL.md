@@ -1,15 +1,15 @@
 **The IPL data analysis reveals several key insights across various aspects of the tournament:**
 
-* Each IPL season averages 63 matches, although there are notable variations in tournament duration over the years.
-The period from 2011 to 2013 stands out for its longer duration compared to the average, indicating potential shifts in scheduling or tournament structure during those years.
-* Major stadiums such as Chinnaswamy (Bangalore), Eden (Kolkata), and Wankhede (Mumbai) significantly contribute to match numbers, showcasing their importance as hosts.
+* Each IPL season averages **63 matches**, although there are notable variations in tournament duration over the years.
+The period from **2011 to 2013 stands out for its longer duration** compared to the average, indicating potential shifts in scheduling or tournament structure during those years.
+* **Major stadiums** such as Chinnaswamy (Bangalore), Eden (Kolkata), and Wankhede (Mumbai) significantly contribute to match numbers, showcasing their importance as hosts.
 * During the seasons from 2011 to 2013, there was a substantial increase in matches per team per stadium, leading to extended tournament durations.
 Home stadiums are predominant venues for most teams, indicating a potential advantage for teams playing in familiar environments.
-* Indian players form the majority of IPL participants, followed by Australian players, with other nationalities making up the rest. Notably, teams like Hyderabad, Pune, and Gujarat have a higher percentage of foreign players.
-* Batting trends have evolved over the years, with explosive phases characterized by increased boundaries observed from 2011 to 2013. Post-2014, there has been a general increase in overall strike rates.
-* Stadiums like Chinnaswamy (Bangalore), Feroz Shah (Delhi), and Eden (Kolkata) witnessed the highest number of boundaries during the analyzed period.
-* Mumbai Indians excel in bowling, leading in total bowled counts and recording the highest number of dot balls, demonstrating their bowling prowess. * Additionally, Mumbai tops the rankings in total runs scored, half-centuries, and boundaries hit, showcasing their all-round performance.
-* Rankings based on player performance highlight a mix of foreign and domestic players in the top 10, emphasizing the IPL's diverse talent pool. Foreign players also feature prominently in the rankings for centuries scored, indicating their significant contributions to IPL matches. Overall, these insights offer a comprehensive understanding of IPL dynamics, encompassing match statistics, player performances, and demographic trends.
+* Indian players form the majority of IPL participants, followed by Australian players, with other nationalities making up the rest. Notably, teams like Hyderabad, Pune, and Gujarat have a **higher percentage of foreign players**.
+* Batting trends have evolved over the years, with explosive phases characterized by increased boundaries observed from 2011 to 2013. Post-2014, there has been a general **increase in overall strike rates.**
+* Stadiums like Chinnaswamy (Bangalore), Feroz Shah (Delhi), and Eden (Kolkata) witnessed the **highest number of boundaries** during the analyzed period.
+* Mumbai Indians excel in bowling, leading in total bowled counts and recording the **highest number of dot balls**, demonstrating their bowling prowess. * Additionally, Mumbai tops the rankings in total runs scored, half-centuries, and boundaries hit, showcasing their **all-round performance**.
+* Rankings based on player performance highlight a mix of foreign and domestic players in the top 10, emphasizing the IPL's diverse talent pool. Foreign players also feature prominently in the rankings for centuries scored, indicating their significant contributions to IPL matches. Overall, these insights offer a **comprehensive understanding of IPL dynamics, encompassing match statistics, player performances, and demographic trends**.
 
 ***
 
