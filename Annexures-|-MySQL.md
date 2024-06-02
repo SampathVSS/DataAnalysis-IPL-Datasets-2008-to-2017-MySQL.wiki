@@ -402,20 +402,20 @@ GROUP BY
     m.Season_year  
 
 **Explanation :**
-**m.Season_year:** The year of the IPL season.
-**sum(md.total_runs):** Total runs scored across all matches in the season.
-**sum(md.balls_faced):** Total number of balls faced across all matches in the season.
-**ROUND((sum(md.total_runs) / sum(md.balls_faced)) * 100, 2):** Average strike rate of batsmen across all matches in the season.
-**sum(md.half_century): **Total number of half-centuries scored in the season.
-**sum(md.century):** Total number of centuries scored in the season.
-**SUM(md.sixes):** Total number of sixes hit in the season.
-**SUM(md.fours):** Total number of fours hit in the season.
-**SUM(md.dot_balls):** Total number of dot balls faced in the season.
-**sum(md.extra_runs):** Total number of extra runs in the season.
-**sum(md.catches):** Total number of catches taken in the season.
-**sum(md.bowled):** Total number of batsmen bowled out in the season.
-**sum(md.run_out):** Total number of run-outs in the season.
-**GROUP BY m.Season_year:** Groups the results by season year.
+**m.Season_year:** The year of the IPL season.  
+**sum(md.total_runs):** Total runs scored across all matches in the season.  
+**sum(md.balls_faced):** Total number of balls faced across all matches in the season.  
+**ROUND((sum(md.total_runs) / sum(md.balls_faced)) * 100, 2):** Average strike rate of batsmen across all matches in the season.  
+**sum(md.half_century): **Total number of half-centuries scored in the season.  
+**sum(md.century):** Total number of centuries scored in the season.  
+**SUM(md.sixes):** Total number of sixes hit in the season.  
+**SUM(md.fours):** Total number of fours hit in the season.  
+**SUM(md.dot_balls):** Total number of dot balls faced in the season.  
+**sum(md.extra_runs):** Total number of extra runs in the season.  
+**sum(md.catches):** Total number of catches taken in the season.  
+**sum(md.bowled):** Total number of batsmen bowled out in the season.  
+**sum(md.run_out):** Total number of run-outs in the season.  
+**GROUP BY m.Season_year:** Groups the results by season year.  
 
 
 
