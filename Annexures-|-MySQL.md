@@ -6,19 +6,19 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Query :**
 
--- Query to list out the matches conducted in each IPL tournament
+> -- Query to list out the matches conducted in each IPL tournament  
 
--- Select the season year, total number of matches, start date, end date, and tournament duration
-SELECT 
-    Season_Year,                                         -- Extract the year of the season
-    COUNT(*) AS total_matches,                           -- Count the total number of matches in the season
-    MIN(match_date) AS start_date,                       -- Get the earliest match date in the season
-    MAX(match_date) AS end_date,                         -- Get the latest match date in the season
-    DATEDIFF(MAX(match_date), MIN(match_date)) AS period_of_tournament -- Calculate the duration of the tournament in days
-FROM 
-    matches                                              -- Table containing match data
-GROUP BY 
-    Season_Year                                          -- Group the results by season year
+> -- Select the season year, total number of matches, start date, end date, and tournament duration  
+> SELECT 
+>    Season_Year,                                         _-- Extract the year of the season _ 
+>     COUNT(*) AS total_matches,                          _ -- Count the total number of matches in the season_  
+>     MIN(match_date) AS start_date,                       _-- Get the earliest match date in the season_  
+>     MAX(match_date) AS end_date,                         _-- Get the latest match date in the season_  
+>     DATEDIFF(MAX(match_date), MIN(match_date)) AS period_of_tournament _-- Calculate the duration of the tournament in days_  
+> FROM  
+>     matches                                              _-- Table containing match data_  
+> GROUP BY 
+>     Season_Year                                          _-- Group the results by season year_  
 
 _Matches table will be considered to list out the matches conducted in each tournament.The output will be arrived by using the Grouping and count function_
   
