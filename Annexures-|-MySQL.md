@@ -495,8 +495,8 @@ ORDER BY
 
 **Explanation :**
 
-**Ranking the teams:** The RANK() function ranks teams based on the total runs scored.
-**Ordering the results:** The results are ordered by the ranking in ascending order, so the team with the most runs is ranked first.
+**Ranking the teams:** The RANK() function ranks teams based on the total runs scored.  
+**Ordering the results:** The results are ordered by the ranking in ascending order, so the team with the most runs is ranked first.  
 
 
 
