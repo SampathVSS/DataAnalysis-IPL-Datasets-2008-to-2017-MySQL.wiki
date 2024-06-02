@@ -31,8 +31,8 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
-_Matches table will be considered to list out the stadium names where the tournament is conducted. CTE table is created to convert a PIVOT table between season year and stadium name column._
-  
+_This query uses a Common Table Expression (CTE) to list the number of matches conducted in each venue for each season year. The final output will summarize the matches conducted in each stadium across different years._
+ 
 > WITH cte AS  
 > (SELECT  
 > venue_name,  
@@ -52,7 +52,6 @@ _Matches table will be considered to list out the stadium names where the tourna
 > ORDER BY total_matches DESC)  
  
 _With referring to the above CTE table another grouping will be done to summarize the table between stadium name and season years_
-  
 
 > SELECT  
 > venue_name,  
@@ -70,6 +69,22 @@ _With referring to the above CTE table another grouping will be done to summariz
 > FROM cte  
 > GROUP BY venue_name  
 > ORDER BY total_matches DESC  
+
+**Explanation:**
+
+**WITH cte AS (...):** Defines a Common Table Expression to calculate matches per venue per season.
+**venue_name:** The name of the venue where the matches were conducted.
+**SUM(CASE WHEN season_year = YYYY THEN 1 ELSE 0 END):** Calculates the number of matches for the given year.
+**COUNT(*):** Counts the total number of matches in each venue.
+**GROUP BY season_year, venue_name:** Groups the results by season year and venue name.
+**ORDER BY total_matches DESC:** Orders the results by total matches in descending order.
+
+_In the final SELECT statement:_
+
+**SUM(YYYY):** Sums the matches for each year for each venue.
+**SUM(total_matches):** Sums the total matches for each venue.
+**GROUP BY venue_name:** Groups the final results by venue name.
+**ORDER BY total_matches DESC:** Orders the final results by total matches in descending order.
 
 ## 1.3  Number of matches played by each team in each year in each stadium
 
