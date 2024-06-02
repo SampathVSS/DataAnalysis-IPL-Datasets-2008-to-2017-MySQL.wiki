@@ -58,6 +58,7 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 * Metrics such as total runs, balls faced, average strike rate, sixes, fours, 50s, and 100s were analyzed.
 * The seasons from 2011 to 2013 were marked by explosive batting with increased boundaries, while the overall strike rate increased post-2014.
 * The 2016 season saw the highest number of sixes, centuries, and half-centuries.
+_[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#21-tournament-wise-key-metrics)_
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/fc86408d-73d5-42b2-a9f8-35140870dcb2)
 
