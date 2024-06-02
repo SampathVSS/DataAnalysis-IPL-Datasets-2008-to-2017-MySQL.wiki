@@ -34,11 +34,11 @@ Over the entire dataset, around 55% of players were Indian, followed by Australi
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/60b0260f-7b48-45a4-9204-a1adce1f471e)
 
 * Percentage of foreign players in each team and in each season
+* Notably, Hyderabad, Pune, and Gujarat had more foreign players compared to other teams, while others had around 3% to 4% foreign players.
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/07339831-33d9-4d07-9c81-4561d230a6a0)
 
-
-* Notably, Hyderabad, Pune, and Gujarat had more foreign players compared to other teams, while others had around 3% to 4% foreign players.
+* Country wise participation in the entire period
 
 
 
