@@ -402,6 +402,7 @@ GROUP BY
     m.Season_year  
 
 **Explanation :**
+
 **m.Season_year:** The year of the IPL season.  
 **sum(md.total_runs):** Total runs scored across all matches in the season.  
 **sum(md.balls_faced):** Total number of balls faced across all matches in the season.  
