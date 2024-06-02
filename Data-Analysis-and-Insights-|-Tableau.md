@@ -55,9 +55,8 @@ Over the entire dataset, around 64% of players were Indian, followed by Australi
 ## 2.1 Tournament wise Key Metrics
 
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/705f704f-632f-41e8-88a2-1fce1bf1eede)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/77592821-fc4c-4d97-8c41-5e72d27095c7)
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9a6158f4-bc86-47b5-a4a4-99aca6a64ad0)
 
 * Metrics such as total runs, balls faced, average strike rate, sixes, fours, 50s, and 100s were analyzed.
 * The seasons from 2011 to 2013 were marked by explosive batting with increased boundaries, while the overall strike rate increased post-2014.
