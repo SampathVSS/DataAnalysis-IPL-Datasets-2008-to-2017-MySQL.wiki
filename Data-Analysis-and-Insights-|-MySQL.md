@@ -12,6 +12,7 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 ## 1.2  Number of matches conducted in each year and in each stadium
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
 
 * The stadiums contributing the most to match numbers are Chinnaswamy (Bangalore), Eden (Kolkata), Feroz Shah (Delhi), Wankhede (Mumbai), and Chepauk (Chennai).
 
