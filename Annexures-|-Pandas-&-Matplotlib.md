@@ -24,9 +24,7 @@ connection_string = f'mysql+pymysql://{user}:{password}@{host}/{database}'
 -- Use a context manager to ensure the engine is disposed of properly  
 with create_engine(connection_string).connect() as connection:  
     -- Define the Query using triple quotes for readability  
-    query = '''  
-    ** Enter the query here**  
-    '''  
+    query = '''  Enter the query here '''  
 
     -- Fetch the data using pandas  
     df = pd.read_sql(query, connection)  
