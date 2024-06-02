@@ -29,9 +29,11 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 ## 1.4 Demographics of the Players
 
-Over the entire dataset, around 64% of players were Indian, followed by Australian players, with players from various other countries making up the rest.
+Over the entire dataset, around 55% of players were Indian, followed by Australian players, with players from various other countries making up the rest.
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/60b0260f-7b48-45a4-9204-a1adce1f471e)
+
+* Percentage of foreign players in each team and in each season
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/07339831-33d9-4d07-9c81-4561d230a6a0)
 
