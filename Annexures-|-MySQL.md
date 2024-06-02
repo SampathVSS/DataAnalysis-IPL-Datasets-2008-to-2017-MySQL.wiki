@@ -28,9 +28,6 @@ GROUP BY season_year
 ## 1.2  Number of matches conducted in each year and in each stadium
 
 **Query :**
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/cb44729f-9749-44e7-91b7-b5bb31c17bf1)
-
 _This query uses a Common Table Expression (CTE) to list the number of matches conducted in each venue for each season year. The final output will summarize the matches conducted in each stadium across different years._
  
 WITH cte AS  
