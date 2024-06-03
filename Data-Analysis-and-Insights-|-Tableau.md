@@ -68,7 +68,7 @@ Over the entire dataset, around 64% of players were Indian, followed by Australi
 
 ## 2.2 Venue wise Key Metrics
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7da32555-f706-4795-9e67-4ab6594372cc)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a32fa66c-e990-43e6-95f3-1fa201356c27)
 
 * Chinnaswamy Stadium (Bangalore), Feroz Shah Stadium (Delhi), Eden (Kolkata), Wankhede (Mumbai), and Chepauk (Chennai) witnessed the maximum boundaries during the data period.
 
