@@ -9,3 +9,5 @@
 * The period spanning from 2011 to 2013 stands out as notably longer compared to the average.
 
 ## 1.2  Number of matches conducted in each year and in each stadium
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/40641b3b-7025-49b9-a377-5b37e11ffe96)
