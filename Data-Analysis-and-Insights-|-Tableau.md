@@ -62,8 +62,7 @@ Over the entire dataset, around 64% of players were Indian, followed by Australi
 * The seasons from 2011 to 2013 were marked by explosive batting with increased boundaries, while the overall strike rate increased post-2014.
 * The 2016 season saw the highest number of sixes, centuries, and half-centuries.
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/fc86408d-73d5-42b2-a9f8-35140870dcb2)
-
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5faa7154-1248-45d7-8e15-b99240db7358)
 * The period from 2011 to 2013 witnessed the highest number of dot balls bowled, coinciding with the highest number of sixes.
 * The 2013 season recorded the most wickets taken by bowled.
 
