@@ -4,3 +4,8 @@
 ## 1.1 Number of Matches conducted in each year and the period of the tournament
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/85714010-b91e-4d47-a5c8-26a801422995)
+
+* Each tournament averaged 63 matches.
+* The period spanning from 2011 to 2013 stands out as notably longer compared to the average.
+
+## 1.2  Number of matches conducted in each year and in each stadium
