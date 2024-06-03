@@ -17,3 +17,13 @@
 * Top 10 Venue Names where the most number of matches were conducted
 * The stadiums contributing the most to match numbers are Chinnaswamy (Bangalore), Eden (Kolkata), Feroz Shah (Delhi), Wankhede (Mumbai), and Chepauk (Chennai).
 
+## 1.4 Demographics of the Players
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/2002171a-d92a-455e-a4d0-ad8dca133149)
+
+
+Over the entire dataset, around 64% of players were Indian, followed by Australian players, with players from various other countries making up the rest.
+
+
+
+
