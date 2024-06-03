@@ -21,6 +21,9 @@
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/2002171a-d92a-455e-a4d0-ad8dca133149)
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/528d8497-af1e-4422-8e0f-da84d1e0295f)
+
+
 
 Over the entire dataset, around 64% of players were Indian, followed by Australian players, with players from various other countries making up the rest.
 
