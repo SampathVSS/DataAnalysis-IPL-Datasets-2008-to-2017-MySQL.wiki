@@ -83,24 +83,7 @@ Over the entire dataset, around 64% of players were Indian, followed by Australi
 
 ## 2.4 Player wise Key Metrics
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abfcd553-f522-40a4-8a8c-9438423d9511)
-
-* Rankings based on total runs scored saw a mix of foreign and domestic players in the top 10.
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/2732578e-1392-4e71-bf23-53f1137ce1ac)
-
-* Rankings based on highest strike rates.
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/abf1dfc6-9d36-48ee-a891-15afcd043d58)
-
-* Rankings based on centuries scored, with foreign players prominent in the top positions.
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/b2bb6108-362a-464a-ad04-da8ce402e0aa)
-* Rankings based on total bowled counts.
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1b564adb-c199-4257-91be-af8e221bfce5)
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/efbaf66b-66a4-4f58-aee5-c856414eb9e0)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7ea14d7c-0860-4b0c-a153-f6e76b0a038d)
 
 
 * The majority of the performance is drawn from Australia and South African players apart from the domestic players.
