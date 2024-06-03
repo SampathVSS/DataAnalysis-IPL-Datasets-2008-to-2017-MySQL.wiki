@@ -85,6 +85,9 @@ Over the entire dataset, around 64% of players were Indian, followed by Australi
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/7ea14d7c-0860-4b0c-a153-f6e76b0a038d)
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/127ad7f2-251e-44f2-a178-e51ecd90276a)
+
+
 
 * The majority of the performance is drawn from Australia and South African players apart from the domestic players.
 
