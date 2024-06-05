@@ -8,65 +8,64 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Code:**
 
-import pandas as pd  
-from sqlalchemy import create_engine  
-import matplotlib.pyplot as plt  
+import pandas as pd
+import matplotlib.pyplot as plt
+from sqlalchemy import create_engine
 
--- Setup the Database Parameters  
-host = '127.0.0.1'  
-database = 'ipl'  
-user = 'root'  
-password = 'sampu'  
+# Database Credentials
+host = '127.0.0.1'
+database = 'ipl'
+user = 'root'
+password = 'sampu'
 
--- Create a connection string  
-connection_string = f'mysql+pymysql://{user}:{password}@{host}/{database}'  
+# Connecting to the database
+connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"
 
--- Use a context manager to ensure the engine is disposed of properly  
-with create_engine(connection_string).connect() as connection:  
-    -- Define the Query using triple quotes for readability  
-    query = '''  Enter the query here '''  
+# With syntax is used to automatically close the connection
+with create_engine(connection_string).connect() as connection:
+    query = '''
+    SELECT
+        Season_Year,
+        count(*) as total_matches,
+        min(match_date) as start_date,
+        max(match_date) as end_date,
+        DATEDIFF(max(match_date),min(match_date)) as period_of_tournament
+    FROM matches
+    GROUP BY season_year    
+    '''
+    df = pd.read_sql(query, connection)
 
-    -- Fetch the data using pandas  
-    df = pd.read_sql(query, connection)  
+# Create a single figure and axis
+fig, ax = plt.subplots(figsize=(10, 6))
 
--- Set the width for each bar  
-bar_width = 0.35  
+# Define the width of each bar group
+bar_width = 0.35
 
--- Create a figure and axis object  
-fig, ax = plt.subplots(figsize=(10, 6))  
+# Plotting the bar graph for total matches
+bars1 = ax.bar(df["Season_Year"] - bar_width/2, df["total_matches"], color="teal", width=bar_width, label="Total Matches")
 
--- Plot bars for total matches  
-bars_matches = ax.bar(df['Season_Year'], df['total_matches'], bar_width, label='Total Matches', color='blue')  
+# Adding labels for total matches
+for bar in bars1:
+    bar_height = bar.get_height()
+    ax.text(bar.get_x() + bar.get_width() / 2, bar_height, round(bar_height, 2), ha="center", va="bottom", fontweight="bold")
 
--- Plot bars for period of tournament with an offset  
-bars_period = ax.bar(df['Season_Year'] + bar_width, df['period_of_tournament'], bar_width, label='Period of Tournament', color='green')  
+# Plotting the bar graph for tournament period
+bars2 = ax.bar(df["Season_Year"] + bar_width/2, df["period_of_tournament"], color="blue", width=bar_width, alpha=0.5, label="Tournament Period")
 
--- Adding labels on top of the bars for total matches  
-for bar in bars_matches:  
-    yval = bar.get_height()  
-    ax.text(bar.get_x() + bar.get_width()/2, yval, int(yval), ha='center', va='bottom')  
+# Adding labels for tournament period
+for bar in bars2:
+    bar_height = bar.get_height()
+    ax.text(bar.get_x() + bar.get_width() / 2, bar_height, round(bar_height, 2), ha="center", va="bottom", fontweight="bold")
 
--- Adding labels on top of the bars for period of tournament  
-for bar in bars_period:  
-    yval = bar.get_height()  
-    ax.text(bar.get_x() + bar.get_width()/2, yval, int(yval), ha='center', va='bottom')  
+# Setting labels and title
+ax.set_xlabel("Season Year")
+ax.set_ylabel("Count")
+ax.set_title("Total Matches and Tournament Period Over Seasons")
+ax.legend()
 
--- Set labels and title  
-ax.set_xlabel('Season Year')  
-ax.set_ylabel('Count')  
-ax.set_title('Total Matches and Period of Tournament per Season')  
+# Manually set the x-axis ticks and labels
+plt.xticks(df["Season_Year"])
 
--- Set x-axis ticks  
-ax.set_xticks(df['Season_Year'] + bar_width / 2)  
-ax.set_xticklabels(df['Season_Year'])  
-
--- Rotate x-axis tick labels for better readability  
-plt.xticks(rotation=45)  
-
--- Add legend  
-ax.legend()  
-
--- Display the plot  
-plt.grid(False)  
-plt.tight_layout()  
-plt.show()  
+# Show the combined graph
+plt.tight_layout()
+plt.show()
