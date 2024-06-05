@@ -33,4 +33,13 @@ Over the entire dataset, around 64% of players were Indian, followed by Australi
 
 ## 2.1 Tournament wise Key Metrics
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/878450b8-5fa5-44a5-8b41-46cde234f978)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/4442bfae-b80d-4ccc-83cb-ca3bbf2b9663)
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/9d2c83b9-841e-4a3d-be98-794c4b0ae2ed)
+
+
+
+
 
