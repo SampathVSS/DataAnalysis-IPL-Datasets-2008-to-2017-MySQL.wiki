@@ -56,7 +56,7 @@ plt.tight_layout()
 plt.show()  
 
 
-## 1.2 Number of matches conducted in each year and in each stadium
+--1.2 Number of matches conducted in each year and in each stadium
 
 **Code :**
 
@@ -64,13 +64,13 @@ import pandas as pd
 import matplotlib.pyplot as plt  
 from sqlalchemy import create_engine  
 
-# Database Credentials   
+-- Database Credentials   
 host = '127.0.0.1'  
 database = 'ipl'  
 user = 'root'  
 password = 'sampu'  
 
-# Connecting to database  
+-- Connecting to database  
 connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"  
 
 with create_engine(connection_string).connect() as connection:  
@@ -78,17 +78,17 @@ with create_engine(connection_string).connect() as connection:
     df = pd.read_sql(query, connection)
 
 
-# Sort the DataFrame by total_matches in descending order  
+-- Sort the DataFrame by total_matches in descending order  
 df_sorted = df.sort_values(by='total_matches', ascending=True)  
 
-## Creating Horizontal Bar Graph  
+-- Creating Horizontal Bar Graph  
 plt.figure(figsize=(10,6))  
 bars = plt.barh(df_sorted["venue_name"], df_sorted["total_matches"], color="teal")  
 plt.xlabel("Total Matches")   
 plt.ylabel("Venue Name")  
 plt.title("Number of Matches conducted in each venue")  
 
-## Adding data labels to the bars  
+-- Adding data labels to the bars  
 for bar in bars:  
     bar_width = bar.get_width()  
     plt.text(bar_width, bar.get_y() + bar.get_height()/2, round(bar_width), ha="left", va="center", fontweight="bold")  
