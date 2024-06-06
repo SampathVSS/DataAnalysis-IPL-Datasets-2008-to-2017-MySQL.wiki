@@ -104,7 +104,7 @@ plt.show()
 `import pandas as pd  
 import matplotlib.pyplot as plt  
 from sqlalchemy import create_engine  
-# from cryptography.fernet import Fernet  # Commented out  
+ 
 
 -- Database Credentials  
 host = '127.0.0.1'  
