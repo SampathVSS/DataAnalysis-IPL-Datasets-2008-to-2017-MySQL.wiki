@@ -11,6 +11,9 @@
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/e9bfa029-1c24-4754-82d8-6ff011e25b2f)
 
 
+## 1.4 Demographics of the Players
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/375be62d-95d7-451a-a6ad-859ae79c9b03)
 
 
 
