@@ -867,7 +867,85 @@ FROM
     team_performance  
 ORDER BY  
     ranking ASC; -- Order the results by ranking in ascending order  
-  
 
+# 3. Analysis
+
+## 3.1 Chasing Vs Defending
+
+WITH team_1 AS (  
+    SELECT   
+        Team1 AS team_name,  
+        SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'bat' THEN 1 ELSE 0 END) AS won_by_chasing,  
+        SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'field' THEN 1 ELSE 0 END) AS won_by_defending,  
+        SUM(CASE WHEN Team1 = match_winner THEN 1 ELSE 0 END) AS match_status,  
+        COUNT(Team1) AS matches_played  
+    FROM ipl.matches   
+    GROUP BY team_name  
+),  
+team_2 AS (  
+    SELECT   
+        Team2 AS team_name,  
+        SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'bat' THEN 1 ELSE 0 END) AS won_by_chasing,  
+        SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'field' THEN 1 ELSE 0 END) AS won_by_defending,  
+        SUM(CASE WHEN Team1 = match_winner THEN 1 ELSE 0 END) AS match_status,   
+        COUNT(Team2) AS matches_played  
+    FROM ipl.matches  
+    GROUP BY team_name  
+),  
+consolidated AS (  
+    SELECT * FROM team_1  
+    UNION ALL  
+    SELECT * FROM team_2  
+),  
+team_stats AS (  
+    SELECT   
+        team_name,  
+        SUM(matches_played) AS total_matches_played,  
+        SUM(match_status) AS matches_won,  
+        ROUND((SUM(match_status) / SUM(matches_played)) * 100, 2) AS win_percentage,  
+        ROUND((SUM(won_by_chasing) / SUM(match_status)) * 100, 2) AS won_by_chasing,  
+        ROUND((SUM(won_by_defending) / SUM(match_status)) * 100, 2) AS won_by_defending  
+    FROM consolidated  
+    GROUP BY team_name  
+),  
+match_details AS (  
+    SELECT  
+        Team_Batting AS team_id,  
+        match_id,  
+        SUM(Runs_Scored) AS total_runs,  
+        COUNT(Runs_Scored) AS balls_faced,  
+        (SUM(Runs_Scored) / COUNT(Runs_Scored)) * 100 AS strike_rate  
+    FROM ipl.ball_by_ball  
+    GROUP BY team_id, match_id  
+),  
+team_performance AS (  
+    SELECT  
+        t.Team_Name,  
+        SUM(md.total_runs) AS total_runs,  
+        SUM(md.balls_faced) AS total_balls_faced,  
+        ROUND((SUM(md.total_runs) / SUM(md.balls_faced)) * 100, 2) AS avg_strike_rate  
+    FROM  
+        match_details md  
+        JOIN matches m ON md.match_id = m.match_id  
+        JOIN team t ON md.team_id = t.Team_Id  
+    GROUP BY t.Team_Name  
+),  
+final_stats AS (  
+    SELECT  
+        ts.team_name,  
+        ts.total_matches_played,  
+        ts.matches_won,  
+        ts.win_percentage,  
+        ts.won_by_chasing,  
+        ts.won_by_defending,  
+        tp.avg_strike_rate  
+    FROM  
+        team_stats ts  
+        JOIN team_performance tp ON ts.team_name = tp.Team_Name  
+)  
+SELECT    
+  *  
+   FROM  
+    final_stats  
 
 
