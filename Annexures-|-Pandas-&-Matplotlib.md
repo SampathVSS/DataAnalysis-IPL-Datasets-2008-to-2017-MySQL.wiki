@@ -143,6 +143,73 @@ plt.xticks(df["Country_Name"],rotation=45)
 plt.show()`  
 
 
+# 2. Key Performance Metrics
+
+
+## 2.1 Tournament wise Key Metrics
+
+`import pandas as pd  
+import matplotlib.pyplot as plt  
+from sqlalchemy import create_engine  
+
+# Database Credentials  
+host = '127.0.0.1'  
+database = 'ipl'  
+user = 'root'  
+password = 'sampu'  
+
+# Connecting to the database  
+connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"  
+
+# With syntax is used to automatically close the connection  
+with create_engine(connection_string).connect() as connection:  
+    query = ''' [Enter the Query](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#21-tournament-wise-key-metrics) '''  
+    df = pd.read_sql(query, connection)  
+
+print(df)  
+
+# Create a single figure and axis  
+fig, ax1 = plt.subplots(figsize=(10, 6))  
+# Define the width of each bar group  
+bar_width = 0.35  
+
+# Plotting the bar graph for total runs  
+bars1 = ax1.bar(df["Season_year"], df["total_runs"], color="teal", width=bar_width, label="Total Runs")  
+
+# Adding labels for total runs  
+for bar in bars1:  
+    bar_height = bar.get_height()  
+    ax1.text(bar.get_x() + bar.get_width()/2, bar_height, round(bar_height), ha="center", va="bottom", fontweight="bold")  
+
+# Setting labels and title for primary y-axis  
+ax1.set_xlabel("Season Year")  
+ax1.set_ylabel("Total Runs")  
+ax1.set_title("Total Runs and Average Strike Rate per Season")  
+
+# Creating a secondary y-axis  
+ax2 = ax1.twinx()  
+
+# Plotting the line graph for average strike rate on the secondary y-axis  
+line2, = ax2.plot(df["Season_year"], df["avg_strike_rate"], color="orange", marker='o', label="Average Strike Rate")  
+
+# Adding labels for average strike rate points  
+for i, txt in enumerate(df["avg_strike_rate"]):  
+    ax2.annotate(txt, (df["Season_year"][i], df["avg_strike_rate"][i]), textcoords="offset points", xytext=(0,10), ha='center', fontweight="bold")  
+
+# Setting labels for secondary y-axis  
+ax2.set_ylabel("Average Strike Rate")  
+
+# Combining the legends of both axes  
+bars = [bars1, line2]  
+labels = [bar.get_label() for bar in bars]  
+ax1.legend(bars, labels)  
+
+# Manually set the x-axis ticks and labels  
+plt.xticks(df["Season_year"])  
+
+# Show the combined graph  
+plt.tight_layout()  
+plt.show()`  
 
 
 
