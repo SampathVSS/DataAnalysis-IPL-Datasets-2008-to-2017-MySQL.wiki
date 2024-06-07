@@ -125,9 +125,16 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 ## 3.1 Teams with a higher winning percentage
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a91cde08-f04a-4cd1-9294-7a939327925f)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/94bea0e5-7adc-45a3-b100-59fef9f03e99)
 
 * Rajasthan Royals, Chennai Super Kings and Kolkata Knight Riders has the teams with higher winning percentage.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8e022b6c-1497-4dbc-bc52-dc76df30e68a)
+_Filtering the teams which has win percentage more than 50%_
+
+
+* Chennai Super Kings, Rajasthan Royals and Delhi Daredevils has won most of their matches by chasing which shows the team's batting lineup.
+* Where as Royal Challengers Bangalore, Kings XI Punjab and Mumbai Indians has won most of their matches by defending.
 
 
 
