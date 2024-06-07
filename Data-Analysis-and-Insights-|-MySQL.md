@@ -121,6 +121,13 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 * The majority of the performance is drawn from Australia and South African players apart from the domestic players.
 
 
+# 3. Analysis
+
+## 3.1 Teams with a higher winning percentage
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a91cde08-f04a-4cd1-9294-7a939327925f)
+
+* Rajasthan Royals, Chennai Super Kings and Kolkata Knight Riders has the teams with higher winning percentage.
 
 
 
