@@ -123,7 +123,7 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 # 3. Analysis
 
-## 3.1 Teams with a higher winning percentage
+## 3.1 Chasing Vs Defending
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/94bea0e5-7adc-45a3-b100-59fef9f03e99)
 
