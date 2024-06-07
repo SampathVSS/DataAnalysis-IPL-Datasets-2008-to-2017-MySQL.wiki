@@ -130,6 +130,7 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 * Rajasthan Royals, Chennai Super Kings and Kolkata Knight Riders has the teams with higher winning percentage.
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/8e022b6c-1497-4dbc-bc52-dc76df30e68a)
+
 _Filtering the teams which has win percentage more than 50%_
 
 
