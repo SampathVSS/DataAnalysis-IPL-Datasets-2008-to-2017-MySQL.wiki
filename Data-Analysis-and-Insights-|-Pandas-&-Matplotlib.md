@@ -18,6 +18,13 @@
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a94bafa9-754a-415a-bbae-2f7a63976864)
 
 
+# 2. Key Performance Metrics
+
+
+## 2.1 Tournament wise Key Metrics
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d7272e64-16ff-4199-b3a0-aeb11ebede3e)
+
 
 
 
