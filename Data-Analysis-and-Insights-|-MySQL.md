@@ -137,6 +137,23 @@ _Filtering the teams which has win percentage more than 50%_
 * Chennai Super Kings, Rajasthan Royals and Delhi Daredevils has won most of their matches by chasing which shows the team's batting lineup.
 * Where as Royal Challengers Bangalore, Kings XI Punjab and Mumbai Indians has won most of their matches by defending.
 
+## 3.2 Most Consistent Player in each team by their contribution
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/1ab4777e-77f0-4f5e-bdd1-39b4f378bf2d)
+
+* The contribution was calculated by deriving each player's individual runs scored against the target.
+* In the final output table, the average of the contribution parameter was considered, and the ranking was allotted based on that.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/ba2085b5-4609-4eb8-a501-959aa60ee391)
+
+
+* Only the above teams having the domestic players in their consistent players list.
+* The dominance of foreign players were prominent in other teams by their consistent performance.
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/37e0ce9f-73ad-43e6-858a-469f9057df7a)
+
+* Like said earlier, majority of the performance was drawn from Australian and South African Players.
+* In Majority of the teams, they hold rank = 1 in terms of their consistence performance in each match.
 
 
 
