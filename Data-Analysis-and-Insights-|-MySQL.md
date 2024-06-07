@@ -125,7 +125,7 @@ _[Annexure of the Process](https://github.com/SampathVSS/DataAnalysis-IPL-Datase
 
 ## 3.1 Chasing Vs Defending
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/94bea0e5-7adc-45a3-b100-59fef9f03e99)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/952d11f7-31b1-4b0d-b371-a9b9da77eca8)
 
 * Rajasthan Royals, Chennai Super Kings and Kolkata Knight Riders has the teams with higher winning percentage.
 
