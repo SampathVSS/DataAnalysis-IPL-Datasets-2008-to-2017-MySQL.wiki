@@ -872,6 +872,9 @@ ORDER BY
 
 ## 3.1 Chasing Vs Defending
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/0d65d001-2beb-4689-9201-3e8920354e11)
+
+
 WITH team_1 AS (  
     SELECT   
         Team1 AS team_name,  
