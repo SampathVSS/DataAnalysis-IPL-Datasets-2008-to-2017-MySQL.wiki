@@ -101,7 +101,7 @@ plt.show()
 
 **Code :**
 
-`import pandas as pd  
+import pandas as pd  
 import matplotlib.pyplot as plt  
 from sqlalchemy import create_engine  
  
@@ -140,7 +140,7 @@ plt.xlabel("Country Name")
 plt.ylabel("Number of Players")  
 plt.title("Player Demographics")  
 plt.xticks(df["Country_Name"],rotation=45)  
-plt.show()`  
+plt.show()  
 
 
 # 2. Key Performance Metrics
@@ -148,7 +148,7 @@ plt.show()`
 
 ## 2.1 Tournament wise Key Metrics
 
-`import pandas as pd  
+import pandas as pd  
 import matplotlib.pyplot as plt  
 from sqlalchemy import create_engine  
 
@@ -208,7 +208,7 @@ plt.xticks(df["Season_year"])
 
 -- Show the combined graph  
 plt.tight_layout()  
-plt.show()`  
+plt.show()
 
 
 
