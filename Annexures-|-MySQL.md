@@ -952,3 +952,69 @@ SELECT
     final_stats  
 
 
+## 3.2 Most Consistent Player in each team by their contribution
+
+WITH player_wise_performance AS (
+SELECT
+Team_Batting as team_name,
+Striker as player_name,
+Match_id,
+sum(Runs_Scored) as runs_scored
+FROM ball_by_ball
+GROUP BY team_name,player_name,Match_id),
+
+match_wise_performance AS (
+SELECT
+Match_id,
+sum(Runs_Scored) as runs_scored
+FROM ball_by_ball
+WHERE Innings_No = 1
+GROUP BY Match_id),
+
+player_wise_contribution AS (
+SELECT 
+t.Team_Name,
+p.Player_Name,
+p.Country_Name,
+pp.runs_scored as player_runs,
+mp.runs_scored as match_runs,
+(pp.runs_scored/mp.runs_scored)*100 as player_wise_contribution
+from player_wise_performance pp
+
+LEFT JOIN
+match_wise_performance mp 
+ON pp.Match_id = mp.Match_id
+
+LEFT JOIN
+player p 
+ON pp.player_name = p.Player_Id
+
+LEFT JOIN
+team t 
+ON pp.team_name = t.Team_ID
+
+),
+
+sub_table AS (SELECT
+Team_Name,
+Player_Name,
+Country_Name,
+round(avg(player_wise_contribution),2) as average_player_contribution
+FROM player_wise_contribution
+GROUP BY
+Team_Name,
+Player_Name,
+Country_Name
+ORDER BY average_player_contribution DESC),
+
+for_filtering AS (
+select 
+*, 
+dense_rank() OVER (PARTITION BY Team_Name ORDER BY average_player_contribution DESC) as ranking
+FROM sub_Table)
+
+SELECT * from for_filtering
+WHERE ranking <=1 AND Country_Name <>"India"
+
+
+
