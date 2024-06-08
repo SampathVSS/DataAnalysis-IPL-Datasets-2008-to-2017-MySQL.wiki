@@ -8,7 +8,8 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 * Indian players form the majority of IPL participants, followed by Australian players, with other nationalities making up the rest. Notably, teams like Hyderabad, Pune, and Gujarat have a **higher percentage of foreign players**.
 * Batting trends have evolved over the years, with explosive phases characterized by increased boundaries observed from 2011 to 2013. Post-2014, there has been a general **increase in overall strike rates.**
 * Stadiums like Chinnaswamy (Bangalore), Feroz Shah (Delhi), and Eden (Kolkata) witnessed the **highest number of boundaries** during the analyzed period.
-* Mumbai Indians excel in bowling, leading in total bowled counts and recording the **highest number of dot balls**, demonstrating their bowling prowess. * Additionally, Mumbai tops the rankings in total runs scored, half-centuries, and boundaries hit, showcasing their **all-round performance**.
+* Mumbai Indians excel in bowling, leading in total bowled counts and recording the **highest number of dot balls**, demonstrating their bowling prowess.  
+ * Additionally, Mumbai tops the rankings in total runs scored, half-centuries, and boundaries hit, showcasing their **all-round performance**.
 * Rankings based on player performance highlight a mix of foreign and domestic players in the top 10, emphasizing the IPL's diverse talent pool. Foreign players also feature prominently in the rankings for centuries scored, indicating their significant contributions to IPL matches. Overall, these insights offer a **comprehensive understanding of IPL dynamics, encompassing match statistics, player performances, and demographic trends**.
 
 ***
