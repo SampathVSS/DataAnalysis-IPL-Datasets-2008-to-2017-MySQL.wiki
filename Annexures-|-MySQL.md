@@ -1071,7 +1071,7 @@ WHERE ranking <= 1 AND Country_Name <> 'India';
 
 **Explanation :**
 
-**player_wise_performance CTE: **Aggregates the runs scored by each player in each match.  
+**player_wise_performance CTE:** Aggregates the runs scored by each player in each match.  
 **match_wise_performance CTE:** Aggregates the total runs scored in the first innings of each match.  
 **player_wise_contribution CTE:** Calculates each player's contribution to their team's total runs in the first innings as a percentage.  
 **sub_table CTE:** Calculates the average contribution of each player across all matches.  
