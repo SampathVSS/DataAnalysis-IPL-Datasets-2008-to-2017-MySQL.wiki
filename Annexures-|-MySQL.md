@@ -874,58 +874,89 @@ ORDER BY
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/0d65d001-2beb-4689-9201-3e8920354e11)
 
+**Query : **
 
+-- CTE to calculate statistics for matches where the team is 'Team1'  
 WITH team_1 AS (  
-    SELECT   
+    SELECT  
         Team1 AS team_name,  
+        -- Count matches won by chasing  
         SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'bat' THEN 1 ELSE 0 END) AS won_by_chasing,  
+        -- Count matches won by defending  
         SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'field' THEN 1 ELSE 0 END) AS won_by_defending,  
+        -- Count total matches won  
         SUM(CASE WHEN Team1 = match_winner THEN 1 ELSE 0 END) AS match_status,  
+        -- Count total matches played  
         COUNT(Team1) AS matches_played  
-    FROM ipl.matches   
+    FROM ipl.matches  
     GROUP BY team_name  
 ),  
-team_2 AS (  
-    SELECT   
-        Team2 AS team_name,  
+
+-- CTE to calculate statistics for matches where the team is 'Team2'  
+team_2 AS (   
+    SELECT  
+        Team2 AS team_name,    
+        -- Count matches won by chasing  
         SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'bat' THEN 1 ELSE 0 END) AS won_by_chasing,  
+        -- Count matches won by defending  
         SUM(CASE WHEN Team1 = match_winner AND Toss_Name = 'field' THEN 1 ELSE 0 END) AS won_by_defending,  
-        SUM(CASE WHEN Team1 = match_winner THEN 1 ELSE 0 END) AS match_status,   
+        -- Count total matches won  
+        SUM(CASE WHEN Team1 = match_winner THEN 1 ELSE 0 END) AS match_status,  
+        -- Count total matches played   
         COUNT(Team2) AS matches_played  
     FROM ipl.matches  
     GROUP BY team_name  
 ),  
+  
+-- CTE to consolidate the statistics from team_1 and team_2  
 consolidated AS (  
     SELECT * FROM team_1  
     UNION ALL  
     SELECT * FROM team_2  
 ),  
+
+-- CTE to calculate overall team statistics  
 team_stats AS (  
-    SELECT   
+    SELECT  
         team_name,  
+        -- Sum of matches played  
         SUM(matches_played) AS total_matches_played,  
+        -- Sum of matches won  
         SUM(match_status) AS matches_won,  
+        -- Calculate win percentage  
         ROUND((SUM(match_status) / SUM(matches_played)) * 100, 2) AS win_percentage,  
+        -- Calculate percentage of matches won by chasing  
         ROUND((SUM(won_by_chasing) / SUM(match_status)) * 100, 2) AS won_by_chasing,  
+        -- Calculate percentage of matches won by defending  
         ROUND((SUM(won_by_defending) / SUM(match_status)) * 100, 2) AS won_by_defending  
     FROM consolidated  
-    GROUP BY team_name  
+    GROUP BY team_name   
 ),  
+
+-- CTE to calculate match details for each team  
 match_details AS (  
     SELECT  
         Team_Batting AS team_id,  
         match_id,  
+        -- Sum of runs scored  
         SUM(Runs_Scored) AS total_runs,  
+        -- Count of balls faced  
         COUNT(Runs_Scored) AS balls_faced,  
+        -- Calculate strike rate  
         (SUM(Runs_Scored) / COUNT(Runs_Scored)) * 100 AS strike_rate  
     FROM ipl.ball_by_ball  
     GROUP BY team_id, match_id  
 ),  
+
+-- CTE to calculate performance details for each team  
 team_performance AS (  
     SELECT  
         t.Team_Name,  
+        -- Sum of total runs  
         SUM(md.total_runs) AS total_runs,  
+        -- Sum of total balls faced  
         SUM(md.balls_faced) AS total_balls_faced,  
+        -- Calculate average strike rate  
         ROUND((SUM(md.total_runs) / SUM(md.balls_faced)) * 100, 2) AS avg_strike_rate  
     FROM  
         match_details md  
@@ -933,6 +964,8 @@ team_performance AS (
         JOIN team t ON md.team_id = t.Team_Id  
     GROUP BY t.Team_Name  
 ),  
+
+-- CTE to combine team statistics and performance details  
 final_stats AS (  
     SELECT  
         ts.team_name,  
@@ -946,75 +979,109 @@ final_stats AS (
         team_stats ts  
         JOIN team_performance tp ON ts.team_name = tp.Team_Name  
 )  
-SELECT    
-  *  
-   FROM  
-    final_stats  
+
+-- Select final statistics for each team  
+SELECT  
+    *  
+FROM  
+    final_stats;  
+
+**Explanation :**
+
+**team_1 and team_2 CTEs:** Calculate the statistics for teams when they appear as Team1 and Team2 in the matches table. This includes the number of matches won by chasing, defending, total matches won, and matches played.  
+**consolidated CTE:** Combines the results from team_1 and team_2.  
+**team_stats CTE:** Aggregates the consolidated data to calculate total matches played, matches won, win percentage, percentage of matches won by  
+ chasing, and by defending.  
+**match_details CTE:** Computes the total runs scored, balls faced, and strike rate for each team in each match from the ball_by_ball table.  
+**team_performance CTE:** Aggregates match details to calculate the total runs, total balls faced, and average strike rate for each team.  
+**final_stats CTE:** Combines the statistics from team_stats and team_performance to generate the final statistics for each team.  
+**Final SELECT statement:** Retrieves the complete set of statistics for each team.  
 
 
 ## 3.2 Most Consistent Player in each team by their contribution
 
-WITH player_wise_performance AS (
-SELECT
-Team_Batting as team_name,
-Striker as player_name,
-Match_id,
-sum(Runs_Scored) as runs_scored
-FROM ball_by_ball
-GROUP BY team_name,player_name,Match_id),
+-- CTE to calculate the performance of each player in each match  
+WITH player_wise_performance AS (  
+    SELECT  
+        Team_Batting AS team_name,  
+        Striker AS player_name,  
+        Match_id,  
+        -- Sum of runs scored by the player in each match  
+        SUM(Runs_Scored) AS runs_scored  
+    FROM ball_by_ball  
+    GROUP BY team_name, player_name, Match_id  
+),  
 
-match_wise_performance AS (
-SELECT
-Match_id,
-sum(Runs_Scored) as runs_scored
-FROM ball_by_ball
-WHERE Innings_No = 1
-GROUP BY Match_id),
+-- CTE to calculate the total runs scored in the first innings of each match  
+match_wise_performance AS (  
+    SELECT  
+        Match_id,  
+        -- Sum of runs scored in the first innings of each match  
+        SUM(Runs_Scored) AS runs_scored  
+    FROM ball_by_ball  
+    WHERE Innings_No = 1  
+    GROUP BY Match_id  
+),  
 
-player_wise_contribution AS (
-SELECT 
-t.Team_Name,
-p.Player_Name,
-p.Country_Name,
-pp.runs_scored as player_runs,
-mp.runs_scored as match_runs,
-(pp.runs_scored/mp.runs_scored)*100 as player_wise_contribution
-from player_wise_performance pp
+-- CTE to calculate each player's contribution to their team's total runs in the first innings  
+player_wise_contribution AS (  
+    SELECT   
+        t.Team_Name,  
+        p.Player_Name,  
+        p.Country_Name,  
+        pp.runs_scored AS player_runs,  
+        mp.runs_scored AS match_runs,  
+        -- Calculate player's contribution as a percentage of the total match runs  
+        (pp.runs_scored / mp.runs_scored) * 100 AS player_wise_contribution  
+    FROM player_wise_performance pp  
+    LEFT JOIN match_wise_performance mp   
+        ON pp.Match_id = mp.Match_id  
+    LEFT JOIN player p   
+        ON pp.player_name = p.Player_Id  
+    LEFT JOIN team t   
+        ON pp.team_name = t.Team_ID  
+),  
+ 
+-- CTE to calculate the average contribution of each player across all matches  
+sub_table AS (  
+    SELECT  
+        Team_Name,  
+        Player_Name,  
+        Country_Name,  
+        -- Calculate the average contribution of the player  
+        ROUND(AVG(player_wise_contribution), 2) AS average_player_contribution  
+    FROM player_wise_contribution  
+    GROUP BY Team_Name, Player_Name, Country_Name  
+    ORDER BY average_player_contribution DESC  
+),  
 
-LEFT JOIN
-match_wise_performance mp 
-ON pp.Match_id = mp.Match_id
+-- CTE to rank players within each team based on their average contribution  
+for_filtering AS (  
+    SELECT   
+        *,   
+        -- Rank players within each team by their average contribution  
+        DENSE_RANK() OVER (PARTITION BY Team_Name ORDER BY average_player_contribution DESC) AS ranking  
+    FROM sub_table  
+)  
 
-LEFT JOIN
-player p 
-ON pp.player_name = p.Player_Id
+-- Select the top-ranked player from each team who is not from India  
+SELECT *   
+FROM for_filtering  
+WHERE ranking <= 1 AND Country_Name <> 'India';  
 
-LEFT JOIN
-team t 
-ON pp.team_name = t.Team_ID
+**Explanation :**
 
-),
+**player_wise_performance CTE: **Aggregates the runs scored by each player in each match.  
+**match_wise_performance CTE:** Aggregates the total runs scored in the first innings of each match.  
+**player_wise_contribution CTE:** Calculates each player's contribution to their team's total runs in the first innings as a percentage.  
+**sub_table CTE:** Calculates the average contribution of each player across all matches.  
+**for_filtering CTE:** Assigns a ranking to players within each team based on their average contribution.
+**Final SELECT statement:** Retrieves the top-ranked player from each team who is not from India, based on their average contribution.
 
-sub_table AS (SELECT
-Team_Name,
-Player_Name,
-Country_Name,
-round(avg(player_wise_contribution),2) as average_player_contribution
-FROM player_wise_contribution
-GROUP BY
-Team_Name,
-Player_Name,
-Country_Name
-ORDER BY average_player_contribution DESC),
 
-for_filtering AS (
-select 
-*, 
-dense_rank() OVER (PARTITION BY Team_Name ORDER BY average_player_contribution DESC) as ranking
-FROM sub_Table)
 
-SELECT * from for_filtering
-WHERE ranking <=1 AND Country_Name <>"India"
+
+
 
 
 
