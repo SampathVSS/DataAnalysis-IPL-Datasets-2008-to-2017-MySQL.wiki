@@ -303,18 +303,18 @@ plt.show()
 
 *****
 
-# Importing the Libraries
+-- Importing the Libraries
 import pandas as pd
 import matplotlib.pyplot as plt
 from sqlalchemy import create_engine
 
-# Database Credentials
+-- Database Credentials
 host = '127.0.0.1'
 database = 'ipl'
 user = 'root'
 password = 'sampu'
 
-# Connecting to database
+-- Connecting to database
 connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"
 with create_engine(connection_string).connect() as connection:
     query = ''' 
