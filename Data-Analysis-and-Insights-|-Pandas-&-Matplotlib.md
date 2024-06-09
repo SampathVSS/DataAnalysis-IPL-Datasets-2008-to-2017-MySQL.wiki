@@ -30,6 +30,13 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 * The stadiums contributing the most to match numbers are Chinnaswamy (Bangalore), Eden (Kolkata), Feroz Shah (Delhi), Wankhede (Mumbai), and Chepauk (Chennai).
 
+## 1.3  Number of matches played by each team in each year in each stadium
+
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/50684c1e-f859-475c-9287-09165eee610f)
+
+* Notably, the period from 2011 to 2013 saw a significant increase in matches per team per stadium, extending those tournaments.
+* Home stadiums saw the majority of matches for most teams.
+
 ## 1.4 Demographics of the Players
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/375be62d-95d7-451a-a6ad-859ae79c9b03)
