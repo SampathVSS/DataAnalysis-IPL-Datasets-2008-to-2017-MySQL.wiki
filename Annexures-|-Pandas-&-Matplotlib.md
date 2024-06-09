@@ -301,6 +301,97 @@ plt.show()
 
 
 
+*****
+
+# Importing the Libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+from sqlalchemy import create_engine
+
+# Database Credentials
+host = '127.0.0.1'
+database = 'ipl'
+user = 'root'
+password = 'sampu'
+
+# Connecting to database
+connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"
+with create_engine(connection_string).connect() as connection:
+    query = ''' 
+    WITH match_details AS (
+        SELECT
+            match_id,
+            Striker,
+            SUM(Runs_Scored) AS total_runs,
+            (CASE WHEN (SUM(Runs_Scored) / 50 > 1 AND SUM(Runs_Scored) / 50 < 2) THEN 1 ELSE 0 END) AS half_century,
+            (CASE WHEN (SUM(Runs_Scored) / 100 >= 1 AND SUM(Runs_Scored) / 100 <= 2) THEN 1 ELSE 0 END) AS century,
+            (CASE WHEN (SUM(Runs_Scored) / 200 >= 2 AND SUM(Runs_Scored) / 200 <= 3) THEN 1 ELSE 0 END) AS double_century,
+            (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) as sixes,
+            (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) as fours,
+            (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) as dot_balls,
+            count(Runs_Scored) as balls_faced,
+            (SUM(Runs_Scored) / count(Runs_Scored)) * 100 as strike_rate,
+            sum(Extra_runs) as extra_runs,
+            SUM(Caught) as catches,
+            (SUM(Bowled) + sum(Bowler_Wicket)) as bowled,
+            SUM(Run_out) as run_out
+        FROM
+            ipl.ball_by_ball
+        GROUP BY
+            match_id,
+            Striker
+        ORDER BY
+            total_runs DESC
+    )
+
+    SELECT
+        m.Season_year,
+        sum(md.total_runs) as total_runs,
+        sum(md.balls_faced) as total_balls_faced,
+        ROUND((sum(md.total_runs) / sum(md.balls_faced)) * 100, 2) as avg_strike_rate,
+        sum(md.half_century) as total_half_centuries,
+        sum(md.century) as total_centuries,
+        SUM(md.sixes) as total_sixes,
+        SUM(md.fours) as total_fours,
+        SUM(md.dot_balls) as total_dot_balls,
+        sum(md.extra_runs) as total_extra_runs,
+        sum(md.catches) as total_catches,
+        sum(md.bowled) as total_bowled,
+        sum(md.run_out) as total_run_out
+    FROM
+        match_details md
+    JOIN
+        matches m
+    ON
+        md.match_id = m.match_id
+    GROUP BY
+        m.Season_year   
+    '''
+
+    df = pd.read_sql(query, connection)
+
+-- Creating Scatter Plot with Color Differentiation for Season_year
+plt.figure(figsize=(10, 6))
+-- Unique season years
+season_years = df["Season_year"].unique()
+  
+-- Iterating over each season year to plot points with different colors
+for year in season_years:
+    data = df[df["Season_year"] == year]
+    plt.scatter(data["total_runs"], data["avg_strike_rate"], label=str(year))
+
+plt.title("Total Runs vs. Average Strike Rate")
+plt.xlabel("Total Runs")
+plt.ylabel("Average Strike Rate")
+plt.grid(True)
+
+-- Adding Legend
+plt.legend(title="Season Year")
+plt.tight_layout()
+plt.show()
+
+
+
 
 
 
