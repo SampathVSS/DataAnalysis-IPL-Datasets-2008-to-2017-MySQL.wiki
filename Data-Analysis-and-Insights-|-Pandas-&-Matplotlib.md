@@ -46,6 +46,8 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a94bafa9-754a-415a-bbae-2f7a63976864)
 
+* Country wise participation in the entire period. After India, Austraila and South African players were given importance in the squad
+
 
 # 2. Key Performance Metrics
 
