@@ -21,6 +21,8 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/58364207-a0d0-4621-bf35-292ebfbec0ca)
 
+* Each tournament averaged 63 matches.
+* The period spanning from 2011 to 2013 stands out as notably longer compared to the average.
 
 ## 1.2 Number of matches conducted in each year and in each stadium
 
