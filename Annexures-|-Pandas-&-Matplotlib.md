@@ -8,52 +8,96 @@ This section will provide all the MySQL queries used to achieve the desired resu
 
 **Code:**
 
+-- Importing necessary libraries  
 import pandas as pd  
 import matplotlib.pyplot as plt  
 from sqlalchemy import create_engine  
 
 -- Database Credentials  
-host = '127.0.0.1'  
-database = 'ipl'  
-user = 'root'  
-password = 'sampu'  
+host = "host name"
+database =  "schema name"
+user =   "user"
+password = "password"
+
 -- Connecting to the database  
+-- Create the connection string using the provided credentials  
 connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"  
--- With syntax is used to automatically close the connection  
+
+-- Execute the query and load the data into a pandas DataFrame  
 with create_engine(connection_string).connect() as connection:  
-    query = '''  [Enter the Query](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#1-quick-insights) '''  
+    query = '''  [Enter the Query](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#11-number-of-matches-conducted-in-each-year-and-the-period-of-the-tournament) '''  
     df = pd.read_sql(query, connection)  
+    
+-- Print the DataFrame to verify the data  
+print(df)  
 
--- Create a single figure and axis  
-fig, ax = plt.subplots(figsize=(10, 6))  
--- Define the width of each bar group  
+-- Creating a multi-stack bar graph  
+
+-- Initialize the plot  
+fig, ax = plt.subplots(figsize=(10, 8))  
+
+-- Set the width of the bars  
 bar_width = 0.35  
-  
--- Plotting the bar graph for total matches  
-bars1 = ax.bar(df["Season_Year"] - bar_width/2, df["total_matches"], color="teal", width=bar_width, label="Total Matches")  
 
--- Adding labels for total matches  
+-- Plotting the bar for total matches  
+bars1 = ax.bar(df["Season_Year"] - bar_width / 2, df["total_matches"], color="teal", width=bar_width, label="Total Matches")  
+
+-- Adding data labels to the first set of bars (total matches)  
 for bar in bars1:  
     bar_height = bar.get_height()  
-    ax.text(bar.get_x() + bar.get_width() / 2, bar_height, round(bar_height, 2), ha="center", va="bottom", fontweight="bold")  
+    ax.text(bar.get_x() + bar.get_width() / 2, bar_height, round(bar_height), fontweight="bold", ha="center", va="bottom")  
 
--- Plotting the bar graph for tournament period  
-bars2 = ax.bar(df["Season_Year"] + bar_width/2, df["period_of_tournament"], color="blue", width=bar_width, alpha=0.5, label="Tournament Period")  
--- Adding labels for tournament period  
+-- Plotting the bar for the period of the tournament  
+bars2 = ax.bar(df["Season_Year"] + (bar_width / 2), df["period_of_tournament"], color="darkblue", width=bar_width, label="Period of the Tournament")  
+
+-- Adding data labels to the second set of bars (period of the tournament)  
 for bar in bars2:  
     bar_height = bar.get_height()  
--- Setting labels and title  
-ax.set_xlabel("Season Year")  
-ax.set_ylabel("Count")  
-ax.set_title("Total Matches and Tournament Period Over Seasons")  
-ax.legend()  
+    ax.text(bar.get_x() + bar.get_width() / 2, bar_height, round(bar_height), fontweight="bold", ha="center", va="bottom")  
 
--- Manually set the x-axis ticks and labels  
+-- Setting the title and labels for the axes  
+plt.title("Tournament Period vs Number of Matches")  
+plt.xlabel("Season Year")  
+plt.ylabel("Values")  
+
+-- Adjust the x-axis ticks to show each season year  
 plt.xticks(df["Season_Year"])  
-  
--- Show the combined graph  
+
+-- Ensure a tight layout for better spacing  
 plt.tight_layout()  
+
+-- Add legend to the plot  
+plt.legend()  
+
+-- Display the plot  
 plt.show()  
+
+
+**Explanation:**
+
+**Importing Libraries:** The necessary libraries for data manipulation (pandas), data visualization (matplotlib.pyplot), and database connection (sqlalchemy) are imported.  
+
+**Database Credentials:** Variables for database connection details such as host, database, user, and password are defined.  
+
+**Connecting to the Database:**  
+* A connection string is created using the provided credentials.  
+* Using a context manager (with), a connection to the database is established.  
+* A SQL query is executed to fetch data, which includes the season year, total number of matches, start and end dates of the matches, and the period of the tournament (difference between end and start dates).  
+* The fetched data is stored in a pandas DataFrame (df), which is then printed to verify its contents.  
+  
+**Creating a Multi-Stack Bar Graph:**  
+
+* A figure and axis are created using plt.subplots.  
+* The width of the bars (bar_width) is defined.  
+* **Two sets of bars are plotted:**  
+  The first set (bars1) represents the total number of matches per season.  
+  The second set (bars2) represents the period of the tournament per season.  
+* Data labels are added on top of each bar to display their respective heights.  
+* Titles and labels for the x and y axes are set.  
+* The x-axis ticks are set to display each season year.  
+* The layout is adjusted using plt.tight_layout for better spacing.  
+* A legend is added to differentiate between the two sets of bars.  
+* Finally, the plot is displayed using plt.show.  
 
 
 ## 1.2 Number of matches conducted in each year and in each stadium
