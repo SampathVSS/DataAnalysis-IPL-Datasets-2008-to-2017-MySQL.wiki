@@ -42,7 +42,7 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 ## 1.4 Demographics of the Players
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/375be62d-95d7-451a-a6ad-859ae79c9b03)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5a161ba3-92b1-4f0a-b38b-cadcb7634b06)
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a94bafa9-754a-415a-bbae-2f7a63976864)
 
