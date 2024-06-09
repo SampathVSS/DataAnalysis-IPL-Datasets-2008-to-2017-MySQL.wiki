@@ -32,6 +32,9 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 ## 1.3  Number of matches played by each team in each year in each stadium
 
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/013e9188-967f-47c6-b7fc-c5f27af0beb6)
+
+
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/50684c1e-f859-475c-9287-09165eee610f)
 
 * Notably, the period from 2011 to 2013 saw a significant increase in matches per team per stadium, extending those tournaments.
