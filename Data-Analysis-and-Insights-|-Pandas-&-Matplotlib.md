@@ -54,7 +54,7 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 ## 2.1 Tournament wise Key Metrics
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d7272e64-16ff-4199-b3a0-aeb11ebede3e)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/d886197f-9169-42db-be6a-9657ffa9e1fb)
 
 
 
