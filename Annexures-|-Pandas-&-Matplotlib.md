@@ -140,6 +140,62 @@ for bar in bars:
 plt.tight_layout()  
 plt.show()  
 
+## 1.3 Number of matches played by each team in each year in each stadium
+
+**Code :**
+
+-- Importing the necessary libraries  
+import pandas as pd  
+import matplotlib.pyplot as plt  
+from sqlalchemy import create_engine  
+
+-- Database Credentials  
+host = 'Host'  
+database = 'Schema Name'  
+user = 'user name'  
+password = 'password'  
+
+-- Constructing the connection string for the database  
+connection_string = f"mysql+pymysql://{user}:{password}@{host}/{database}"  
+
+-- Establishing a connection to the database  
+with create_engine(connection_string).connect() as connection:  
+    
+   -- SQL query to fetch the number of matches played by each team per year  
+    query = '''[Enter the Query](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/wiki/Annexures-%7C-MySQL#13--number-of-matches-played-by-each-team-in-each-year-in-each-stadium) '''  
+    
+   -- Executing the query and loading the data into a pandas DataFrame  
+    df = pd.read_sql(query, connection)  
+
+-- Printing the DataFrame to verify the data  
+print(df)  
+
+-- Creating a horizontal bar graph to visualize the number of matches played by each team  
+plt.figure(figsize=(15, 12)) -- Setting the figure size  
+bar_width = 0.35  # Defining the bar width  
+
+-- Sorting the DataFrame by total matches in ascending order  
+df_sorted = df.sort_values(by="total_matches", ascending=True)  
+
+-- Creating horizontal bars  
+bars = plt.barh(df_sorted["team_name"], df_sorted["total_matches"], color="teal")  
+
+-- Adding data labels to each bar  
+for bar in bars:  
+    bar_width = bar.get_width()  -- Getting the width of each bar  
+    plt.text(bar_width, bar.get_y() + bar.get_height() / 2, round(bar_width), fontweight="bold", ha="left", va="center")  
+
+-- Adding labels and title to the plot  
+plt.xlabel("Total Matches")  
+plt.ylabel("Team Name")  
+plt.title("Matches Played by Each Team")  
+plt.tight_layout() -- Adjusting the layout for better fit  
+
+-- Displaying the plot  
+plt.show()  
+
+
+
 
 ## 1.4 Demographics of the Players
 
