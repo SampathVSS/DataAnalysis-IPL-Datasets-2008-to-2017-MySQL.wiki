@@ -31,7 +31,7 @@ with create_engine(connection_string).connect() as connection:
 -- Print the DataFrame to verify the data  
 print(df)  
 
--- Creating a multi-stack bar graph  
+-- Plotting in Matplotlib  
 
 -- Initialize the plot  
 fig, ax = plt.subplots(figsize=(10, 8))  
@@ -71,6 +71,57 @@ plt.legend()
 
 -- Display the plot  
 plt.show()  
+
+
+**Plotting in Seaborn:**
+
+-- Importing the Libraries  
+import pandas as pd  
+import matplotlib.pyplot as plt  
+import seaborn as sns  
+from sqlalchemy import create_engine  
+
+-- Plotting with Seaborn  
+fig, ax = plt.subplots(figsize=(12, 8))  
+
+-- Set the width of the bars  
+bar_width = 0.35  
+
+-- Positions of the bars on the x-axis  
+r1 = range(len(df))  
+r2 = [x + bar_width for x in r1]  
+
+-- Plot total matches  
+bars1 = ax.bar(r1, df['total_matches'], color='teal',  edgecolor='teal', label='Total Number of Matches')  
+
+-- Plot period of the tournament    
+bars2 = ax.bar(r2, df['period_of_tournament'], color='darkblue',  edgecolor='darkblue', label='Period of the Tournament (days)')  
+
+-- Adding labels to the bars for total matches    
+for bar in bars1:  
+    height = bar.get_height()  
+    ax.text(bar.get_x() + bar.get_width() / 2, height, round(height), ha='center', va='bottom', fontweight='bold')  
+
+-- Adding labels to the bars for period of the tournament  
+for bar in bars2:  
+    height = bar.get_height()  
+    ax.text(bar.get_x() + bar.get_width() / 2, height, round(height), ha='center', va='bottom', fontweight='bold')  
+  
+-- Setting titles and labels  
+ax.set_title('Number of Matches vs Period of the Tournament')  
+ax.set_xlabel('Season Year')  
+ax.set_ylabel('Values')  
+ax.set_xticks(range(len(df)))  
+ax.set_xticklabels(df['Season_Year'])  
+
+-- Adding legend  
+ax.legend()  
+  
+plt.tight_layout()  
+plt.show()  
+
+
+
 
 
 **Explanation:**
