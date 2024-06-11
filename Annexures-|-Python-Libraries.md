@@ -31,7 +31,7 @@ with create_engine(connection_string).connect() as connection:
 -- Print the DataFrame to verify the data  
 print(df)  
 
-**Plotting in Matplotlib:  **
+**Plotting in Matplotlib:**
 
 -- Initialize the plot  
 fig, ax = plt.subplots(figsize=(10, 8))  
