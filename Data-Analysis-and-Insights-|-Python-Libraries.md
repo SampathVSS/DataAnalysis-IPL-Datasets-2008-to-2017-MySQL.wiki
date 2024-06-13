@@ -42,9 +42,7 @@ Home stadiums are predominant venues for most teams, indicating a potential adva
 
 ## 1.4 Demographics of the Players
 
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/5a161ba3-92b1-4f0a-b38b-cadcb7634b06)
-
-![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/a94bafa9-754a-415a-bbae-2f7a63976864)
+![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/dd8eb4e9-f175-4091-949d-fbf454aed9d8)
 
 * Country wise participation in the entire period. After India, Austraila and South African players were given importance in the squad
 
