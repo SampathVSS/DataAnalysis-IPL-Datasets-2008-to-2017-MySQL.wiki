@@ -646,70 +646,62 @@ ORDER BY
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/3ab13982-80ca-4f5c-8151-60aa14a84f66)
 
-USE ipl;  
+WITH match_details AS (
+    SELECT
+        match_id, 
+        Striker, 
+        SUM(Runs_Scored) AS total_runs, 
 
--- Step 1: Create a Common Table Expression (CTE) to calculate match and striker specific statistics  
-WITH match_details AS (  
-    SELECT  
-        match_id, -- Unique identifier for each match  
-        Striker, -- Batsman who faced the ball  
-        SUM(Runs_Scored) AS total_runs, -- Total runs scored by the batsman in the match  
-        -- Flag indicating if the batsman scored a half-century (50-99 runs)  
-        (CASE WHEN (SUM(Runs_Scored) / 50 > 1 AND SUM(Runs_Scored) / 50 < 2) THEN 1 ELSE 0 END) AS half_century,  
-        -- Flag indicating if the batsman scored a century (100-199 runs)  
-        (CASE WHEN (SUM(Runs_Scored) / 100 >= 1 AND SUM(Runs_Scored) / 100 <= 2) THEN 1 ELSE 0 END) AS century,  
-        -- Flag indicating if the batsman scored a double century (200-299 runs)  
-        (CASE WHEN (SUM(Runs_Scored) / 200 >= 2 AND SUM(Runs_Scored) / 200 <= 3) THEN 1 ELSE 0 END) AS double_century,  
-        -- Number of sixes hit by the batsman  
-        (CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) AS sixes,  
-        -- Number of fours hit by the batsman  
-        (CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) AS fours,  
-        -- Number of dot balls (balls with zero runs) faced by the batsman  
-        (CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) AS dot_balls,  
-        COUNT(Runs_Scored) AS balls_faced, -- Total number of balls faced by the batsman  
-        -- Strike rate of the batsman (calculated as total runs per 100 balls faced)  
-        (SUM(Runs_Scored) / COUNT(Runs_Scored)) * 100 AS strike_rate,  
-        SUM(Extra_runs) AS extra_runs, -- Total extra runs (wides, no-balls, etc.) contributed by the batsman  
-        SUM(Caught) AS catches, -- Number of catches taken by the batsman  
-        (SUM(Bowled) + SUM(Bowler_Wicket)) AS bowled, -- Total number of batsmen bowled out by the bowler  
-        SUM(Run_out) AS run_out -- Number of run-outs involving the batsman  
-    FROM  
-        ipl.ball_by_ball  
-    GROUP BY  
-        match_id,  
-        Striker  
-),  
+        (CASE WHEN SUM(Runs_Scored) >= 50 AND SUM(Runs_Scored) < 100 THEN 1 ELSE 0 END) AS half_century,
+        (CASE WHEN SUM(Runs_Scored) >= 100 AND SUM(Runs_Scored) < 200 THEN 1 ELSE 0 END) AS century,
+        (CASE WHEN SUM(Runs_Scored) >= 200 AND SUM(Runs_Scored) < 300 THEN 1 ELSE 0 END) AS double_century,
 
--- Step 2: Calculate player performance based on the match details  
-team_performance AS (  
-    SELECT  
-        p.Player_Name, -- Name of the player  
-        SUM(md.total_runs) AS total_runs, -- Total runs scored by the player  
-        SUM(md.balls_faced) AS total_balls_faced, -- Total balls faced by the player  
-        ROUND((SUM(md.total_runs) / SUM(md.balls_faced)) * 100, 2) AS avg_strike_rate, -- Average strike rate of the player  
-        SUM(md.half_century) AS total_half_centuries, -- Total half-centuries scored by the player  
-        SUM(md.century) AS total_centuries, -- Total centuries scored by the player  
-        SUM(md.sixes) AS total_sixes, -- Total sixes hit by the player  
-        SUM(md.fours) AS total_fours, -- Total fours hit by the player  
-        SUM(md.dot_balls) AS total_dot_balls -- Total dot balls faced by the player  
-    FROM  
-        match_details md  
-    JOIN  
-        matches m ON md.match_id = m.match_id -- Join with matches to get match details  
-    JOIN  
-        player p ON md.Striker = p.Player_Id -- Join with player to get player details  
-    GROUP BY  
-        p.Player_Name -- Group by player name to get player performance  
-)  
+        SUM(CASE WHEN Runs_Scored = 6 THEN 1 ELSE 0 END) AS sixes,
+        SUM(CASE WHEN Runs_Scored = 4 THEN 1 ELSE 0 END) AS fours,
+        SUM(CASE WHEN Runs_Scored = 0 THEN 1 ELSE 0 END) AS dot_balls,
 
--- Step 3: Rank the players based on their total runs scored  
-SELECT  
-    *,  
-    RANK() OVER (ORDER BY total_runs DESC) AS ranking -- Rank players based on total runs scored  
-FROM  
-    team_performance  
-ORDER BY  
-    ranking ASC; -- Order the results by ranking in ascending order  
+        COUNT(Runs_Scored) AS balls_faced, 
+        (SUM(Runs_Scored) / COUNT(Runs_Scored)) * 100 AS strike_rate,
+
+        SUM(Extra_runs) AS extra_runs, 
+        SUM(Caught) AS catches, 
+        SUM(Bowled + Bowler_Wicket) AS bowled, 
+        SUM(Run_out) AS run_out 
+    FROM
+        ipl.ball_by_ball
+    GROUP BY
+        match_id,
+        Striker
+),
+
+team_performance AS (
+    SELECT
+        p.Player_Name, 
+        SUM(md.total_runs) AS total_runs,
+        SUM(md.balls_faced) AS total_balls_faced, 
+        ROUND((SUM(md.total_runs) / SUM(md.balls_faced)) * 100, 2) AS avg_strike_rate, 
+        SUM(md.century) AS total_centuries, 
+        SUM(md.sixes) AS total_sixes, 
+        SUM(md.fours) AS total_fours, 
+        SUM(md.dot_balls) AS total_dot_balls
+    FROM
+        match_details md
+    JOIN
+        matches m ON md.match_id = m.match_id 
+    JOIN
+        player p ON md.Striker = p.Player_Id 
+    GROUP BY
+        p.Player_Name 
+)
+
+SELECT
+    *,
+    RANK() OVER (ORDER BY total_runs DESC) AS ranking 
+FROM
+    team_performance
+ORDER BY
+    ranking ASC
+
 
 ![image](https://github.com/SampathVSS/DataAnalysis-IPL-Datasets-2008-to-2017/assets/170193799/125eedcc-ac19-4169-a289-af420ef84b0f)
 
